@@ -27,7 +27,8 @@
       "narrative",
       "search",
       "toy",
-      "hub"
+      "hub",
+      "rpg"
     ],
     "value": "1 to 5. Worth to the studio. 5 headlines hitfactory.games, 1 exists and that is about it.",
     "complexity": "1 to 5. Cost to get from current state to shipped. 1 is an afternoon, 5 is a long multi-session build with real systems or an engine behind it.",
@@ -393,6 +394,21 @@
       "complexity": 3,
       "last_touched": "2026-09-11",
       "notes": "Game Album slate track 11. Hero is an original watercolour by Susan Windsor Fine Art, used with permission (CREDITS.md, split LICENSE). 29 world assets cut with sheet_cut.py; salmon (13 poses) and bear (6 poses) rigged with the tree-based rig.py. Harness: 12 scenarios, 12/12, 0.9ms/frame against a 25ms budget, full playthrough completes. THREE CRITIC ROUNDS RUN (CRITIC_ROUNDS.md): R1 lost to Jimothy on hero readability (closed), R2 beat dawn-chorus on pigment, R3 lost to Jimothy's cape on secondary motion three times running. Rather than a fourth round, the wake ribbon was removed outright 2026-09-11 (Kevin's call, post-ship) -- it read as clutter, and Jimothy's hand-tuned cape was never going to be matched by a first attempt on a fish. Gate 2 now FAILS (real regression, taken deliberately): 7/9 gates, down from 8/9. Bugs found by the loop: bear's first strike skipped its telegraph; touch merged steering and charging; the salmon swam backwards (painting faces left, sprite flipped on the wrong sign). Standing gap: repeated prop stamps on the banks. Shipped 2026-09-11 to its own repo, GitHub Pages verified live (HTTP 200, correct title, canvas present). Deluxxe's 'lower falls.mp3' (the track this game is named for) exists at 'Foundry/The Game Album by The Deluxxe/lower falls.mp3' but is NOT wired into the build -- only WebAudio SFX play. The sibling deluxxe-music-games project embeds and plays its songs; this one doesn't yet. Flagged for Kevin, not fixed silently. Scores are Foundry-proposed, awaiting Kevin's ratification."
+    },
+    {
+      "slug": "meatbag-made",
+      "title": "MEATBAG MADE: The Mother Frequency",
+      "path": "Foundry/games/meatbag-made",
+      "kind": "rpg",
+      "description": "A low-poly cyberpunk RPG adapting Kevin's novel from five points of view: fixed-camera exploration of Neo-Shenzhen 2047, gauge-timed party battles with timed hits and hidden weaknesses, and the certification interview played from both sides of the table. Prologue, seven chapters, two interludes, about an hour.",
+      "stack": "Three.js r160 (vendored), vanilla ES modules, WebAudio synth, no build step; serve over HTTP",
+      "status": "shipped",
+      "live_url": "https://kevin-sotka.github.io/meatbag-made/",
+      "repo": "https://github.com/kevin-sotka/meatbag-made",
+      "value": 4,
+      "complexity": 4,
+      "last_touched": "2026-11-18",
+      "notes": "Built 2026-11-15 to 18 by the Foundry with a multi-agent split (foundation, actors, audio, battle, assessment, 3 writers, 3 set builders). Harness after the latest fixes: New Game to credits passes with 0 errors; button-masher passes in all 10 parts; 60 fps headless but 98 to 307 draw calls against a 60 target. Critic round 1 (visual A/B vs Jimothy) won but is not counted, because the reference was only Jimothy's title card. Critic round 2 (blind playtest) was a loss: it called the prologue street unreadable and goalless. Kevin played that street himself without trouble, so that was overstated. Fixed the concrete causes: the cook NPC stood on the start spot, the objective did not say where the courier was, a held confirm reopened dialogue, buffered confirm could skip a choice, the AUTH meter read 12/8, and the title menu greys were too dim. Still draft: up for iterated at Kevin's call. Act III follows the novel's outline, not drafted chapters. Scores are a first pass by Claude, for Kevin to override. Shipped 2026-11-18 at Kevin's request, straight from draft (skipping iterated and polished); live URL checked, boots to the first scene with no console errors. Channel 01 on hitfactory.games."
     },
     {
       "slug": "mick-the-plumber",
