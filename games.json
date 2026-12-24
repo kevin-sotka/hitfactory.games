@@ -2,7 +2,7 @@
   "schema_version": 1,
   "studio": "Hit Factory Games",
   "domain": "hitfactory.games",
-  "updated": "2026-10-16",
+  "updated": "2026-12-24",
   "note": "Single source of truth for what exists in this folder and how done it is. Every game gets exactly one entry, flat list, regardless of which folder it lives in. Update in the same session as any real change. See CLAUDE.md for the rules.",
   "taxonomy": {
     "status": {
@@ -429,16 +429,16 @@
       "slug": "monotone-motif",
       "title": "Motif of the Cadence Collective",
       "path": "motif-of-the-cadence-collective",
-      "kind": "rhythm",
-      "description": "Narrative rhythm adventure in a neon-futurist world where music is magic. A band of misfits fights the Monotone regime through Guitar Hero style combat, music theory puzzles, and staged performances.",
-      "stack": "Godot 4.4.1, targeting web",
-      "status": "draft",
+      "kind": "rpg",
+      "description": "Pixel art action RPG in the Cadence Isles, where music is magic. A four-piece band sails island to island to wake places the Unison Choir has sung into silent glass. Real-time combat where every move hits harder on the beat, and each island has its own key, tempo, boss and musical rule.",
+      "stack": "Phaser 3 + TypeScript + Vite, web (iPad and gamepad first)",
+      "status": "iterated",
       "live_url": null,
-      "repo": null,
+      "repo": "https://github.com/kevin-sotka/motif-of-the-cadence-collective",
       "value": 4,
       "complexity": 5,
-      "last_touched": "2026-08-27",
-      "notes": "The most ambitious non-giga project here and the only Godot one. Touched recently. Scope is a full narrative game, so it needs either a real cut-down or a giga-foundry style commitment."
+      "last_touched": "2026-12-24",
+      "notes": "Channel 01. The first island, Fernmouth, is playable at https://kevin-sotka.github.io/motif-of-the-cadence-collective/ (public test build, still being iterated, so not marked shipped)."
     },
     {
       "slug": "mood-bindigo",
