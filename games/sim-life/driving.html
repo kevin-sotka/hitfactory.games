@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sim Life: Driving</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="garage" class="panel">
+  <div><h1>Driving</h1><p id="status">Getting the cars ready...</p></div>
+  <div id="choose" hidden>
+    <div class="row pick" id="pick"></div>
+    <button class="big" id="drive">Drive!</button>
+    <p><a class="home" href="./">Home</a></p>
+  </div>
+</div>
+<div id="hud" hidden>
+  <div id="count" role="status">&#9733; 0</div>
+  <div class="row"><a class="home" href="./">Home</a><button id="mute">Sound on</button><button id="swap">Garage</button></div>
+</div>
+<div id="say" aria-live="polite"></div>
+<div id="touch" hidden>
+  <button data-k="left" style="left:18px">Left</button>
+  <button data-k="right" style="left:118px">Right</button>
+  <button data-k="go" style="right:18px;background:#7be07bd9">Go</button>
+  <button data-k="back" style="right:118px">Back</button>
+  <button data-k="horn" style="right:18px;margin-bottom:102px">Honk</button>
+</div>
+<div id="win" class="panel" hidden>
+  <div id="license"><h2>You got your driver's license!</h2><p>You found every star in town.</p>
+  <button class="big" id="more">Keep driving</button></div>
+</div>
+<script>
+  // If a file goes missing on the way, try again a few times before giving up.
+  function lost() {
+    const n = +(sessionStorage.simLifeTries || 0);
+    sessionStorage.simLifeTries = n + 1;
+    if (n < 3) setTimeout(() => location.reload(), 400);
+    else { sessionStorage.simLifeTries = 0; document.getElementById('status').textContent = "Couldn't load the game. Check the internet, then reload."; }
+  }
+</script>
+<script type="module" src="js/main.js" onerror="lost()"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sim Life</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { isolation: isolate; overflow: auto; touch-action: auto; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px;
+    background: radial-gradient(circle at 84% 14%, #fff7d1 0 5%, #ffe9a066 5.4%, transparent 26%), linear-gradient(#4fa8ea, #a9defa 52%, #e6f7ff 74%); min-height: 100%; text-align: center; }
+  svg { position: fixed; inset: auto 0 0; width: 100%; height: 46%; z-index: -1; }
+  .cloud { position: fixed; z-index: -1; width: 190px; height: 56px; border-radius: 60px; background: linear-gradient(#fff, #e3f2fc); animation: drift 70s linear infinite; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; width: 84px; height: 84px; left: 30px; top: -40px; }
+  .cloud::after { width: 62px; height: 62px; left: 96px; top: -26px; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
+  @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  nav a { width: min(300px, 84vw); padding: 26px 20px; border-radius: 28px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 8px 0 #17324d40; }
+  nav a:active { transform: translateY(4px); box-shadow: 0 4px 0 #17324d40; }
+  nav a:focus-visible { outline: 4px solid #17324d; outline-offset: 4px; }
+  nav b { display: block; font-size: 34px; }
+  nav span { display: block; margin-top: 6px; font-size: 18px; font-weight: 600; }
+  .born { border-top: 14px solid #ff7f9d; } .school { border-top: 14px solid #c96b4f; } .driving { border-top: 14px solid #2f7be0; }
+</style>
+</head>
+<body>
+<div class="cloud" style="top:13%;left:0;animation-delay:-12s"></div><div class="cloud" style="top:27%;left:0;scale:.7;animation-delay:-44s"></div><div class="cloud" style="top:7%;left:0;scale:.55;animation-delay:-60s"></div>
+<svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#a9dc8a"/><stop offset="1" stop-color="#6fb95a"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#8fd06c"/><stop offset="1" stop-color="#4f9f45"/></linearGradient></defs>
+  <path d="M0 150Q190 20 420 120T820 90T1200 130V400H0Z" fill="url(#a)"/><path d="M0 250Q260 130 560 230T1200 200V400H0Z" fill="url(#b)"/>
+</svg>
+<h1>Sim Life</h1>
+<nav>
+  <a class="born" href="hospital.html"><b>Being Born</b><span>Escape, steal some milk, burp, and drive home. You are zero.</span></a>
+  <a class="school" href="school.html"><b>School</b><span>Run, jump and spell your way from preschool to 5th grade</span></a>
+  <a class="driving" href="driving.html"><b>Driving</b><span>Cruise, crash and get your license</span></a>
+</nav>
+</body>
+</html>

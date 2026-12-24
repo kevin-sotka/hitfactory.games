@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sim Life: Hospital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stage.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud" hidden>
+  <div id="where"></div>
+  <div class="row"><button id="mute">Sound on</button><button id="quit">Chapters</button></div>
+</div>
+<div id="board" hidden></div>
+<div id="meters" hidden></div>
+<div id="say" aria-live="polite"></div>
+<div id="touch" hidden><div id="stick"><div id="knob"></div></div><button id="jump">Jump</button></div>
+<div id="flash"></div>
+<div id="menu" class="panel">
+  <div><h1 id="schoolName">Hospital</h1><p id="status">Getting everything ready...</p></div>
+  <div id="grades"></div>
+  <div class="row"><button id="rule"></button><a class="home" href="./">Home</a></div>
+</div>
+<div id="done" class="panel" hidden><div id="card"><h2 id="doneTitle"></h2><p id="doneText"></p><button class="big" id="next">Next</button></div></div>
+<script>
+  // If a file goes missing on the way, try again a few times before giving up.
+  function lost() {
+    const n = +(sessionStorage.simLifeTries || 0);
+    sessionStorage.simLifeTries = n + 1;
+    if (n < 3) setTimeout(() => location.reload(), 400);
+    else { sessionStorage.simLifeTries = 0; document.getElementById('status').textContent = "Couldn't load the game. Check the internet, then reload."; }
+  }
+</script>
+<script type="module" src="js/hospital/main.js" onerror="lost()"></script>
+</body>
+</html>
