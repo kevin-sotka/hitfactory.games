@@ -43,7 +43,11 @@ a car seat that turns out to be the driver's seat, driving Mom and Dad home, the
 Guesses to check with him:
 
 - The womb is a soft pink cave with bubbles, a wiggly cord to run along, squeezing walls and a big
-  PUSH toward the light. Hearts are the checkpoints.
+  PUSH toward the light. Hearts are the checkpoints. There are ten, some halfway through a
+  part, and an oof takes you back to the last one (Kevin asked for this: starting over was frustrating).
+  From inside you hear squishes, a heartbeat, Dad's music through the wall, a doctor calling "PUSH!"
+  and Dad chatting. A sad trombone plays only when you oof (Kevin's call). It gets clearer as you near the light. Trumpets when you're born.
+  Dad's lines and the baby babbling at each heart are guesses.
 - The heist: squeaky ducks can wake the nurse, wet floors are slippery, and beds are for hiding
   behind. Visiting hours start in three minutes.
 - Bottle: drinking too fast fills you with bubbles, and too many is a spit-up. Good pats make the

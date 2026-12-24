@@ -77,7 +77,10 @@ His list, in the order of a life. Add new ideas here as he says them, in his own
 - `school.html?all` and `hospital.html?all` open every level for testing.
 - Driving: `js/world.js` is the town and highway, `js/track.js` the lanes, `js/traffic.js` the other cars,
   `js/physics.js` crashes, `js/dents.js` dents, `js/bits.js` smoke and flying pieces, `js/main.js` the player and
-  menus, `js/sound.js` live-made sound.
+  menus, `js/sound.js` live-made sound plus the recordings in `assets/sounds/` (ElevenLabs effects and
+  voices, cut from takes in the ElevenLabs flow "Sim Life sounds"; `song.mp3` is "it's that time again"
+  by The Deluxxe, an original from Kevin's songs folder). Every recording needs a live-made stand-in.
+  Only use The Deluxxe's originals, never the covers: this repo is public.
 - Traffic lanes never cross each other on purpose. If you add one that does, cars need a way
   to take turns.
 - In the browser console, `simLife.update(1/60)` steps the game by hand for testing.

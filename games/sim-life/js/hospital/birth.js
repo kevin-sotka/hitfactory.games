@@ -24,6 +24,7 @@ function bubbles(L) {
   L.begin('Bubble ride', { hint: 'Some bubbles float. Some bubbles POP!' });
   const skin = new THREE.MeshPhysicalMaterial({ color: '#ffd9ee', transparent: true, opacity: 0.42, roughness: 0.05, metalness: 0.1, emissive: '#ff7fb0', emissiveIntensity: 0.18, depthWrite: false });
   for (let i = 0; i < 7; i++) {
+    if (i === 4) L.halfway();
     const pops = i % 2 === 1, s = L.slab(2.5, 2.5, PINK[0], { gap: 2.1, hidden: true, h: 0.4, go: false, y: [0, 0.6, 1, 0.6][i % 4], x: 0 });
     const m = new THREE.Mesh(new THREE.SphereGeometry(1.55, 28, 20), pops ? skin.clone() : skin); L.group.add(m);
     if (pops) { m.material.color.set('#ffe58a'); m.material.emissive.set('#ffb12e'); }
@@ -43,8 +44,9 @@ function bubbles(L) {
 function cord(L) {
   L.begin('The wiggly cord', { hint: 'Hold on! It never stops moving' });
   L.z += 1.2;
-  for (let i = 0; i < 19; i++) {
-    const s = L.slab(1.7, 1.05, PINK[0], { hidden: true, h: 0.5, go: i % 2 === 0 }), k = Math.sin((i + 0.5) / 19 * Math.PI) * 2;
+  for (let i = 0; i < 20; i++) {
+    if (i === 10) { L.halfway(1.2); L.z += 1.2; }
+    const s = L.slab(1.7, 1.05, PINK[0], { hidden: true, h: 0.5, go: i % 2 === 0 }), k = Math.sin((i % 10 + 0.5) / 10 * Math.PI) * 2;
     L.slide(s, (t) => ({ x: Math.sin(t * 1.15 + i * 0.4) * k, y: Math.sin(t * 1.7 + i * 0.5) * 0.16 }));
     const a = ball(L.group, 0.95, '#ffc4b3|pillow', 0, 0, 0, 1, 0.55, 0.85), b = ball(L.group, 0.4, i % 2 ? '#8f8cf0|gloss' : '#ff5f7c|gloss', 0, 0, 0);
     L.updates.push(() => { a.position.set(s.x, s.y - 0.5, s.z); const q = i * 0.75 + L.t * 0.8; b.position.set(s.x + Math.cos(q) * 0.85, s.y - 0.55 - Math.abs(Math.sin(q)) * 0.25, s.z); });
@@ -61,20 +63,27 @@ function squeeze(L) {
     const phase = (t) => (t + i * 0.8) % all, shut = (t) => phase(t) > open + 0.15 && phase(t) < all - 0.2;
     const sides = [-1, 1].map((s) => ball(L.group, 1, PINK[(i + 3) % 4], s * 7, 1.2, z, 3.2, 3.4, 1.5));
     L.hazards.push(h);
-    L.updates.push(() => {
+    let was = 0, low = 0;      // low: walls behind you sink out of the way, so you can always see the baby
+    L.updates.push((_, q) => {
       const f = phase(L.t), k = f < open - 0.35 ? 0 : f < open ? Math.sin(L.t * 40) * 0.03 + 0.1 : f < all - 0.3 ? Math.min(1, (f - open) / 0.22) : Math.max(0, (all - f) / 0.3);
       sides.forEach((m, j) => { m.position.x = (j ? 1 : -1) * (7 - k * 4.2); m.scale.set(3.2 + k * 0.3, 3.4 - k * 0.3, 1.5 - k * 0.15); });
-      h.off = !shut(L.t);
+      low += ((q && q.z > z + 1.7 ? 1 : 0) - low) * 0.12;
+      for (const m of sides) m.position.y = 1.2 - low * 4.2;
+      h.off = low > 0.5 || !shut(L.t);
+      if (k > 0.5 && was <= 0.5 && q && Math.abs(q.z - z) < 9) L.events.play('squelch', 1 / (1 + Math.abs(q.z - z) * 0.35));
+      was = k;
     });
     L.go(0, z + 2.8, { when: () => { for (let s = 0; s < 1.15; s += 0.05) if (shut(L.t + s)) return false; return true; } });
+    if (i === 1 || i === 3) { const pad = L.box(0, 0.1, z + 2.8, 11, 0.1, 1.5, '#ff9d8a|pillow'); L.addBell(pad, `The big squeeze, gap ${i + 1}`, L.heart(3.6, 1.8, z + 2.8, 0.4)); }
   }
   L.heartPad(false);
 }
 function push(L) {
   L.begin('PUSH!', { hint: 'RUN for the light!' });
   L.slab(9, 6, PINK[0], { gap: 1.4, h: 1.4 });
-  const start = L.z;
+  const start = L.z; let half;
   for (let i = 0; i < 8; i++) {
+    if (i === 4) { half = L.halfway(2.3); L.nextGap = undefined; }
     const s = L.slab(i % 2 ? 4 : 6.5, 6.5, PINK[i % 4], { gap: i ? 2.3 + i * 0.1 : 0, x: [0, 1.4, 0, -1.4][i % 4], h: 1.4, go: false });
     if (i % 2 === 0) { L.box(s.x, 0.8, s.z, 6.5, 0.8, 0.7, '#ffd27a|pillow'); L.go(s.x, s.z + 2.4); } else L.go(s.x, s.z + 1.5);
   }
@@ -82,9 +91,13 @@ function push(L) {
   for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2, r = 5.2; ball(wave, 2.7, PINK[i % 4], Math.cos(a) * r, 1 + Math.sin(a) * r, 0, 1, 1, 0.8); }
   ball(wave, 4, '#a63f78|pillow', 0, 1, -1.5);
   let on = false, z = start - 11;
-  L.zone(start - 1, start + 2, (now) => { if (now && !on) { on = true; wave.visible = true; L.events.board('💪 PUSH!'); L.events.play('crash', 14); } });
+  const go = () => { on = L.pushing = true; wave.visible = true; };
+  let hold = false;
+  L.bells.at(-1).onRing = (_, again) => { go(); z = half.z - 13; hold = !!again; };      // a head start, and after an oof the wave waits until you set off
+  L.zone(start - 1, start + 2, (now) => { if (now && !on) { go(); L.events.board('💪 PUSH!'); L.events.play('pushNow'); } });
   L.updates.push((dt, p) => {
-    if (on && p && !L.dead) { z += (4.05 + Math.max(0, p.z - z - 11) * 0.5) * dt; if (z > p.z - 1.6 && p.z < end) L.fail('Too slow! Push harder!'); }
+    if (hold && p && p.z > half.z + 2.2) hold = false;
+    if (on && p && !L.dead && !hold) { z += (4.05 + Math.max(0, p.z - z - 11) * 0.5) * dt; if (z > p.z - 1.6 && p.z < end) L.fail('Too slow! Push harder!'); }
     wave.position.z = Math.min(z, end + 1); wave.rotation.z = L.t * 1.4; const k = 1 + Math.sin(L.t * 9) * 0.04; wave.scale.set(k, k, 1);
   });
   L.heartPad(true);

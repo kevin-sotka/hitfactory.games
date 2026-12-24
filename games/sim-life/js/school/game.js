@@ -30,7 +30,7 @@ const spot = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24), new THREE.MeshBa
 spot.rotation.x = -Math.PI / 2; scene.add(spot);      // shows where you will land
 
 let L = null, grade = 0, mode = 'menu', clock = 0, oofs = 0, wait = 0, why = '', cars = [], silent = false, sayFor = 0;
-let lastBell = store.get(stage.rule, 'start') === 'bell';   // his rule: an oof sends you back to the start of the grade
+let lastBell = store.get(stage.rule, stage.easy ? 'bell' : 'start') === 'bell';   // his rule for school: an oof sends you back to the start of the grade
 let open = +store.get(`simLife${stage.key}`, 0);
 
 function say(text, secs = 1.6) { $('say').textContent = text; $('say').style.opacity = text ? 1 : 0; sayFor = secs; }
@@ -57,9 +57,9 @@ const events = {
   bell: loud((i, b) => { (stage.ring ?? sound.schoolBell)(b); where(); if (b.last) finish(); }),
   win: () => { L.done = true; if (!silent) finish(); },
   play: loud((name, ...a) => sound[name](...a)), meters: loud(meters),
-  oof(text) { why = text; if (silent) return; mode = 'oof'; wait = 1.5; oofs++; sound.oof(); say(text === 'Oof!' ? 'Oof!' : text, 1.6); board(''); },
+  oof(text) { why = text; if (silent) return; mode = 'oof'; wait = stage.easy ? 1.1 : 1.5; oofs++; (stage.oof ?? sound.oof)(); say(text === 'Oof!' ? 'Oof!' : text, 1.6); board(''); },
   splat: loud((n) => { sound.splat(); if (n < 3) say(`Splat! ${n} of 3`, 1); }),
-  board: loud(board), right: loud((i) => sound.ding(i + 2)), wrong: loud(() => sound.buzz()), jump: loud(() => sound.jump()), bounce: loud(() => sound.boing()),
+  board: loud(board), right: loud((i) => sound.ding(i + 2)), wrong: loud(() => sound.buzz()), jump: loud(() => (stage.jump ?? sound.jump)(L)), bounce: loud(() => { sound.boing(); stage.land?.(L); }), land: loud(() => stage.land?.(L)),
   note: loud((i) => sound.note(i)), speak: loud((t) => sound.speak(t)), shout: loud(() => { say('Hey! Get back here!', 1.6); sound.buzz(); }),
 };
 
@@ -74,7 +74,7 @@ function build(g, bell = -1) {
 }
 function play(g) {
   if (GRADES[g].href) { location.href = GRADES[g].href; return; }
-  sound.startSound();
+  sound.startSound(); stage.sounds?.();
   silent = false; oofs = 0; clock = 0; build(g); go();
 }
 function go() {
@@ -91,7 +91,7 @@ function again() {
   build(grade, bell); go();
 }
 function finish() {
-  mode = 'done'; board(''); meters(); wait = L.linger ?? 1.2; sound.fanfare();
+  mode = 'done'; board(''); meters(); wait = L.linger ?? 1.2; (stage.fanfare ?? sound.fanfare)(grade);
   if (grade + 1 > open) { open = grade + 1; store.set(`simLife${stage.key}`, open); }
   const last = grade === GRADES.length - 1;
   $('doneTitle').textContent = GRADES[grade].won ?? `You finished ${GRADES[grade].name}!`;
@@ -194,6 +194,7 @@ renderer.setAnimationLoop((now) => {
   const all = dt;
   while (dt > 0.0001) { const d = Math.min(dt, 1 / 60); tick(d); dt -= d; }
   if (mode === 'play' && Math.floor(clock) !== sec) { sec = Math.floor(clock); where(); }
+  stage.tick?.(L, mode, all, p);
   draw(all); look(calm ? 1 : 1 - Math.exp(-9 * all));
   renderer.render(scene, camera);
 });

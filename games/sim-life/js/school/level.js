@@ -103,6 +103,8 @@ export class Level {
   }
   // more: { last, after: only counts once this many bells have rung, onRing }
   addBell(pad, name, swing, more = {}) { const b = { pad, name, rung: false, swing, ringing: 0, last: false, route: this.route.length, ...more }; this.bells.push(b); return b; }
+  // A heart halfway through a section, so nobody has to do the whole thing again.
+  halfway(gap) { const { name } = this.section; this.nextGap = gap; const pad = this.heartPad(false); this.bells.at(-1).name = `${name}, halfway`; return pad; }
   heartPad(last) {
     const pad = this.slab(7, 4, last ? '#ffe6a8|pillow' : '#ff9d8a|pillow', { gap: this.nextGap ?? 1.6, h: 1 }); this.nextGap = undefined;
     this.addBell(pad, this.section.name, this.heart(2.4, 1.5, pad.z + 0.6), { last });
@@ -214,7 +216,7 @@ export class Level {
     }
     if (on) {
       p.y = on.y; p.vy = 0;
-      if (p.stand !== on) { on.landed ??= this.t; on.onLand?.(p); }
+      if (p.stand !== on) { if (was > on.y + 0.05) this.events.land?.(on); on.landed ??= this.t; on.onLand?.(p); }
       if (on.bounce) { p.vy = on.bounce; p.grounded = false; p.stand = null; this.events.bounce(); return; }
       p.stand = on; p.grounded = true;
     } else { p.stand = null; p.grounded = false; }

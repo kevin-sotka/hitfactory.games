@@ -24,7 +24,8 @@ A game about living a whole life, one stage at a time.
 | **Driving:** honk | Space | Honk |
 
 Being Born and School: finishing a level opens the next one. The button under the levels switches
-where an oof sends you: the start of the level, or the last checkpoint.
+where an oof sends you: the start of the level, or the last checkpoint. School starts on the first,
+Being Born on the second.
 
 Driving: follow any main road out of town, under the green sign, to reach the highway. Hit
 something fast enough and you flip. Crashes leave dents. A huge crash, or lots of smaller ones, can
