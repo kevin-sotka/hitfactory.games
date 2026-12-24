@@ -33,25 +33,37 @@ a{color:inherit;text-decoration:none}
 
 /* on-screen program info, real DOM for a11y */
 .hud{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;
-  display:flex;justify-content:center;padding:0 22px 26px}
-.hudin{width:min(760px,92vw);display:flex;align-items:flex-end;gap:20px}
+  display:flex;justify-content:center;padding:56px 22px 34px;
+  background:radial-gradient(64% 100% at 50% 100%,rgba(6,5,8,.96) 0,rgba(6,5,8,.86) 58%,rgba(6,5,8,0) 100%)}
+.hudin{width:min(940px,92vw);display:flex;align-items:flex-end;gap:20px}
 .hudin .ch{font-family:var(--cond);font-weight:700;font-size:60px;line-height:.8;color:var(--amber);
   text-shadow:0 2px 22px rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
 .hudin .meta{flex:1}
 .hudin .l1{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--amber);margin-bottom:5px}
-.hudin h1{font-family:var(--cond);font-weight:600;font-size:clamp(1.4rem,3vw,2.3rem);margin:0 0 5px;
+.hudin h1{font-family:var(--cond);font-weight:600;font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.12;margin:0 0 5px;
   letter-spacing:.01em;text-transform:uppercase;
   text-shadow:-1px 0 rgba(255,0,0,.4),1px 0 rgba(0,190,255,.4),0 2px 20px rgba(0,0,0,.9)}
-.hudin p{margin:0;color:#B7BDCB;font-size:13.5px;line-height:1.45;max-width:56ch;
+.hudin p{margin:0;color:#B7BDCB;font-size:13.5px;line-height:1.4;max-width:92ch;
   text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .hudin .play{pointer-events:auto;flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;background:var(--onair);color:#fff;padding:12px 18px;border-radius:2px;
   font-weight:700;box-shadow:0 0 26px rgba(255,45,45,.4)}
 
-.cue{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5b6272;
+.cue{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;white-space:nowrap;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#8d93a3;
   animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+
+.hudin .how{color:var(--amber);margin-top:5px}
+.ctl{display:flex;gap:6px;flex:0 0 auto;pointer-events:auto}
+.ctl button{font-size:11px;line-height:1;width:40px;border:1px solid rgba(255,255,255,.3);border-radius:2px;
+  background:rgba(10,10,14,.7);color:#E9EAEF;cursor:pointer;padding:0}
+.ctl button:hover{border-color:var(--amber);color:var(--amber)}
+.tip{position:absolute;z-index:7;transform:translate(-50%,-100%);pointer-events:none;white-space:pre;
+  font-family:var(--cond);font-weight:500;font-size:13px;letter-spacing:.06em;color:var(--ink);
+  background:var(--amber);padding:4px 9px;border-radius:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.guide button:focus-visible,.guide a:focus-visible{outline-color:var(--tvred)}
 
 /* ---------------- TV GUIDE ---------------- */
 .guide{background:var(--news);color:var(--ink);
@@ -89,16 +101,40 @@ a{color:inherit;text-decoration:none}
 .row p{margin:0;font-size:14px;line-height:1.45;color:#38312A;max-width:62ch}
 .row .act{text-align:right;font-family:var(--cond);font-weight:600;font-size:12.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--tvred);padding-top:2px}
-.row.dev{opacity:.72}
-.row.dev .act{color:#7A6E58}
-.row.dev .bars{width:132px;aspect-ratio:4/3;display:flex;border:1px solid var(--rule)}
-.row.dev .bars i{flex:1}
-.row.dev .bars i:nth-child(1){background:#c0c0c0}.row.dev .bars i:nth-child(2){background:#E6D700}
-.row.dev .bars i:nth-child(3){background:#00C8D7}.row.dev .bars i:nth-child(4){background:#00B04F}
-.row.dev .bars i:nth-child(5){background:#C724B1}.row.dev .bars i:nth-child(6){background:#d0342c}
-.row.dev .bars i:nth-child(7){background:#2f3aa8}
-.row.on{background:rgba(200,16,46,.09);box-shadow:inset 3px 0 0 var(--tvred)}
-.row.on .act::after{content:" ● ON NOW"}
+.row.on{box-shadow:10px 0 0 #EAD4C5,-10px 0 0 #EAD4C5,-13px 0 0 var(--tvred);background:#EAD4C5}
+.row.on .act::before{content:"● On now";display:block;margin-bottom:3px}
+
+.row[hidden]{display:none}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 20px;margin:11px 0 3px;padding-top:9px;
+  border-top:1px dotted var(--rule);max-width:680px}
+.spec .wide{grid-column:1/-1}
+.spec dt{font-family:var(--cond);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B5F4A}
+.spec dd{margin:1px 0 0;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.tune{display:block;margin:9px 0 0 auto;padding:0;border:0;background:none;cursor:pointer;font:400 12.5px var(--body);
+  color:#5C523F;text-decoration:underline;text-underline-offset:3px;text-align:right}
+.tune:hover{color:var(--tvred)}
+
+.filter{border-bottom:1px solid var(--rule);padding:11px 0}
+.filter .win{display:flex;flex-wrap:wrap;gap:7px}
+.filter button{font-family:var(--cond);font-weight:500;font-size:13px;letter-spacing:.05em;padding:5px 11px;
+  border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);cursor:pointer}
+.filter button:hover{background:var(--newsdark)}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--news)}
+
+.sect{border-top:3px double var(--ink);padding:26px 0 40px}
+.sect h2{font-family:var(--cond);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1;margin:0;text-transform:uppercase}
+.sect .lead{margin:8px 0 18px;font-size:15px;color:#4A4133}
+.props{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+.props button{display:block;width:100%;height:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);
+  padding:9px 4px;cursor:pointer;color:var(--ink);font-family:var(--body)}
+.props button:hover{background:rgba(200,16,46,.07)}
+.props b{display:block;font-size:15px}
+.props span{font-size:13px;color:#5C523F}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px}
+.card{border-top:1px solid var(--ink);padding-top:9px}
+.card h3{font-family:var(--cond);font-weight:600;font-size:18px;margin:2px 0 4px;text-transform:uppercase}
+.card .kind{font-family:var(--cond);font-size:12px;letter-spacing:.06em;color:#6B5F4A}
+.card p{margin:0;font-size:13.5px;line-height:1.45;color:#38312A}
 
 .credits{border-top:3px double var(--ink);padding:26px 0 60px;font-size:13.5px;color:#4A4133}
 .credits .win{max-width:760px}
@@ -109,18 +145,31 @@ a{color:inherit;text-decoration:none}
 .credits .tk{color:#8A2B2B;font-style:italic}
 
 @media(max-width:820px){
-  #stage{height:66svh}
-  .hudin{flex-direction:column;align-items:flex-start;gap:12px}
-  .hudin .ch{font-size:40px}
+  /* small screens: the set on top, its programme notes underneath, nothing over the picture */
+  #stage{height:auto;padding-bottom:30px}
+  #c{position:relative;height:58svh}
+  .hudin{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+  .hudin .ch{font-size:40px;line-height:1}
+  .hudin .ctl{grid-column:1/-1}
+  .hudin .play{flex:1;justify-content:center}
+  .ctl{width:100%}
     /* four direct children into two columns: time + still, then text, then action */
   .row{grid-template-columns:66px 1fr;gap:10px 12px;padding-left:10px}
   .row>*:nth-child(1){grid-column:1;grid-row:1}
   .row>*:nth-child(2){grid-column:2;grid-row:1}
   .row>*:nth-child(3){grid-column:1/-1;grid-row:2}
   .row>*:nth-child(4){grid-column:1/-1;grid-row:3;text-align:left}
-  .row .shot,.row.dev .bars{width:100%;max-width:260px}
+  .row .shot{width:100%;max-width:260px}
   .row p{max-width:none}
+  .spec{grid-template-columns:1fr 1fr}
+  .tune{margin-left:0;text-align:left}
+  .props,.cards{grid-template-columns:1fr 1fr}
+  .ctl button{width:44px;min-height:44px}
+  .hudin .play{display:flex;align-items:center}
+  .hud{position:relative;padding:14px 20px 18px;background:none}
+  .hudin{width:100%}
 }
+@media(max-width:560px){.props,.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cue{animation:none}}
 </style></head><body>
 
@@ -135,10 +184,15 @@ a{color:inherit;text-decoration:none}
       <div class="l1" id="chSlot">00:15 &middot; TOY &middot; RUNTIME 00:03:00</div>
       <h1 id="chTitle">Murmuration</h1>
       <p id="chDesc">Three hundred starlings, one falcon, and your finger. Draw a line through the dusk and the flock leans into it.</p>
+      <p class="how" id="chHow"></p>
     </div>
-    <a class="play" id="chPlay" href="#" target="_blank" rel="noopener noreferrer">&#9654; Play</a>
+    <div class="ctl">
+      <button type="button" id="chPrev" aria-label="Previous channel">&#9664;</button><button type="button" id="chNext" aria-label="Next channel">&#9654;</button>
+      <a class="play" id="chPlay" href="#" target="_blank" rel="noopener noreferrer">Play</a>
+    </div>
   </div></div>
 
+  <div class="tip" id="propTip" hidden></div>
   <div class="cue">Scroll for tonight's listings</div>
 </div>
 
@@ -150,133 +204,168 @@ a{color:inherit;text-decoration:none}
   </div></div>
 
   <div class="tonight"><div class="win">
-    <span><b>18</b> on tonight</span><span><b>13</b> in development</span>
-    <span><b>1</b> off air</span><span><b>37</b> in the catalog</span>
+    <span><b>18</b> on tonight</span><span><b>14</b> in development</span>
+    <span><b>2</b> off air</span><span><b>38</b> in the catalog</span>
   </div></div>
 
+  <div class="filter"><div class="win" id="filter" role="group" aria-label="Show one kind of game"><button type="button" aria-pressed="true" data-k="">All 18</button><button type="button" aria-pressed="false" data-k="RPG">RPG 2</button><button type="button" aria-pressed="false" data-k="Narrative">Narrative 3</button><button type="button" aria-pressed="false" data-k="Arcade">Arcade 4</button><button type="button" aria-pressed="false" data-k="Platformer">Platformer 3</button><button type="button" aria-pressed="false" data-k="Toy">Toy 2</button><button type="button" aria-pressed="false" data-k="Rhythm">Rhythm 2</button><button type="button" aria-pressed="false" data-k="Search">Search 1</button><button type="button" aria-pressed="false" data-k="Puzzle">Puzzle 1</button></div></div>
+
   <div class="listings"><div class="win" id="listings">
-    <article class="row" data-ch="0">
+    <article class="row" data-kind="RPG" data-ch="0">
   <div class="time">22:30</div>
   <div><span class="chip">CH 01</span><img class="shot" loading="lazy" src="assets/thumbs/monotone-motif.jpg" alt="Motif of the Cadence Collective"></div>
-  <div><h3>Motif of the Cadence Collective</h3><div class="kind">RPG &middot; 00:30:00</div><p>Music is magic, and the Unison Choir has sung an island into glass. Lead a four-piece band through a pixel art action RPG where every hit lands harder on the beat. Play the first island, Fernmouth, to a score by The Deluxxe.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/motif-of-the-cadence-collective/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Motif of the Cadence Collective</h3><div class="kind">RPG &middot; 00:30:00</div><p>Music is magic, and the Unison Choir has sung an island into glass. Lead a four-piece band through a pixel art action RPG where every hit lands harder on the beat. Play the first island, Fernmouth, to a score by The Deluxxe.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>WASD or arrows, J to attack, K to dash, U and I for abilities. Touch and gamepads work too.</dd></div><div><dt>Worth knowing</dt><dd>Hit on the beat for half again the damage.</dd></div><div><dt>Built with</dt><dd>Phaser 3, TypeScript</dd></div><div><dt>Last updated</dt><dd>Dec 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/motif-of-the-cadence-collective/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="1">
+<article class="row" data-kind="RPG" data-ch="1">
   <div class="time">23:00</div>
   <div><span class="chip">CH 02</span><img class="shot" loading="lazy" src="assets/thumbs/meatbag-made.jpg" alt="MEATBAG MADE: The Mother Frequency"></div>
-  <div><h3>MEATBAG MADE: The Mother Frequency</h3><div class="kind">RPG &middot; 01:10:00</div><p>Neo-Shenzhen, 2047. An institution interviews makers and stamps a seal certifying a human made the thing. A low-poly cyberpunk RPG from five points of view: timed party battles, a prison kiln, and the certification interview played from both sides of the table.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/meatbag-made/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>MEATBAG MADE: The Mother Frequency</h3><div class="kind">RPG &middot; 01:10:00</div><p>Neo-Shenzhen, 2047. An institution interviews makers and stamps a seal certifying a human made the thing. A low-poly cyberpunk RPG from five points of view: timed party battles, a prison kiln, and the certification interview played from both sides of the table.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Arrows or WASD to move, Z to confirm, X to go back.</dd></div><div><dt>Worth knowing</dt><dd>Prologue, seven chapters and two interludes.</dd></div><div><dt>Built with</dt><dd>Three.js, synthesised audio</dd></div><div><dt>Last updated</dt><dd>Nov 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/meatbag-made/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="2">
+<article class="row" data-kind="Narrative" data-ch="2">
   <div class="time">00:00</div>
   <div><span class="chip">CH 03</span><img class="shot" loading="lazy" src="assets/thumbs/riventide.jpg" alt="Riventide"></div>
-  <div><h3>Riventide</h3><div class="kind">Narrative &middot; 00:20:00</div><p>A text based fantasy RPG. Choose your blood and your calling, then walk a hand built world of companions and consequence.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/riventide/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Riventide</h3><div class="kind">Narrative &middot; 00:20:00</div><p>A text based fantasy RPG. Choose your blood and your calling, then walk a hand built world of companions and consequence.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Read, then pick what you do next.</dd></div><div><dt>Worth knowing</dt><dd>The music changes with the region you are in.</dd></div><div><dt>Built with</dt><dd>Vanilla JavaScript</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/riventide/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="3">
+<article class="row" data-kind="Arcade" data-ch="3">
   <div class="time">00:18</div>
   <div><span class="chip">CH 04</span><img class="shot" loading="lazy" src="assets/thumbs/lower-falls.jpg" alt="Lower Falls"></div>
-  <div><h3>Lower Falls</h3><div class="kind">Arcade &middot; 00:03:00</div><p>The salmon run. Charge and time leaps up twelve waterfalls through moving gaps in the curtain, past a bear paw you can see coming.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/lower-falls/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Lower Falls</h3><div class="kind">Arcade &middot; 00:03:00</div><p>The salmon run. Charge and time leaps up twelve waterfalls through moving gaps in the curtain, past a bear paw you can see coming.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Drag to swim, hold still to charge, let go to leap. Or arrows and Space.</dd></div><div><dt>Worth knowing</dt><dd>Twelve waterfalls and one bear.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/lower-falls/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="4">
+<article class="row" data-kind="Platformer" data-ch="4">
   <div class="time">00:34</div>
   <div><span class="chip">CH 05</span><img class="shot" loading="lazy" src="assets/thumbs/mick-the-plumber.jpg" alt="Mick the Plumber"></div>
-  <div><h3>Mick the Plumber</h3><div class="kind">Platformer &middot; 00:08:00</div><p>A flooded sewer and a wrench. Drain it, redirect it, then ride the jet up to the next ledge.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/mick-the-plumber/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Mick the Plumber</h3><div class="kind">Platformer &middot; 00:08:00</div><p>A flooded sewer and a wrench. Drain it, redirect it, then ride the jet up to the next ledge.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Arrows or WASD, Space to jump, Shift to run, hold J on a valve.</dd></div><div><dt>Worth knowing</dt><dd>Real momentum. The run button matters.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/mick-the-plumber/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="5">
+<article class="row" data-kind="Toy" data-ch="5">
   <div class="time">00:50</div>
   <div><span class="chip">CH 06</span><img class="shot" loading="lazy" src="assets/thumbs/murmuration.jpg" alt="Murmuration"></div>
-  <div><h3>Murmuration</h3><div class="kind">Toy &middot; 00:03:00</div><p>Three hundred starlings, one falcon, and your finger. Draw a line through the dusk and the flock leans into it.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/murmuration/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Murmuration</h3><div class="kind">Toy &middot; 00:03:00</div><p>Three hundred starlings, one falcon, and your finger. Draw a line through the dusk and the flock leans into it.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Draw with a finger or the mouse.</dd></div><div><dt>Worth knowing</dt><dd>Every starling is steering for itself.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas, boids</dd></div><div><dt>Last updated</dt><dd>Jul 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/murmuration/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="6">
+<article class="row" data-kind="Arcade" data-ch="6">
   <div class="time">01:09</div>
   <div><span class="chip">CH 07</span><img class="shot" loading="lazy" src="assets/thumbs/halcyon.jpg" alt="Halcyon"></div>
-  <div><h3>Halcyon</h3><div class="kind">Arcade &middot; 00:03:00</div><p>A kingfisher goes in at speed. The river bends the light, so the fish is never where you see it. Learn the lie, then tap.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/halcyon/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Halcyon</h3><div class="kind">Arcade &middot; 00:03:00</div><p>A kingfisher goes in at speed. The river bends the light, so the fish is never where you see it. Learn the lie, then tap.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>One tap to dive.</dd></div><div><dt>Worth knowing</dt><dd>The refraction is the whole puzzle.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Jul 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/halcyon/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="7">
+<article class="row" data-kind="Rhythm" data-ch="7">
   <div class="time">01:26</div>
   <div><span class="chip">CH 08</span><img class="shot" loading="lazy" src="assets/thumbs/dawn-chorus.jpg" alt="Dawn Chorus"></div>
-  <div><h3>Dawn Chorus</h3><div class="kind">Rhythm &middot; 00:04:00</div><p>Five in the morning in a watercolour forest. Echo each bird back and the sunrise arrives on time. Real field recordings.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/dawn-chorus/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Dawn Chorus</h3><div class="kind">Rhythm &middot; 00:04:00</div><p>Five in the morning in a watercolour forest. Echo each bird back and the sunrise arrives on time. Real field recordings.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Tap the branches to echo each bird.</dd></div><div><dt>Worth knowing</dt><dd>Five birds and no way to fail.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas, field recordings</dd></div><div><dt>Last updated</dt><dd>Jul 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/dawn-chorus/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="8">
+<article class="row" data-kind="Arcade" data-ch="8">
   <div class="time">01:43</div>
   <div><span class="chip">CH 09</span><img class="shot" loading="lazy" src="assets/thumbs/factory-cats.jpg" alt="Factory Cats"></div>
-  <div><h3>Factory Cats</h3><div class="kind">Arcade &middot; 00:05:00</div><p>First person, pool noodle, abandoned chocolate factory. The cats are fine. They bounce.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/factory-cats/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Factory Cats</h3><div class="kind">Arcade &middot; 00:05:00</div><p>First person, pool noodle, abandoned chocolate factory. The cats are fine. They bounce.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>WASD or arrows, mouse to look, click to swing, Q to switch noodles.</dd></div><div><dt>Worth knowing</dt><dd>There is a hidden blue noodle.</dd></div><div><dt>Built with</dt><dd>Three.js</dd></div><div><dt>Last updated</dt><dd>Jun 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/factory-cats/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="9">
+<article class="row" data-kind="Platformer" data-ch="9">
   <div class="time">01:57</div>
   <div><span class="chip">CH 10</span><img class="shot" loading="lazy" src="assets/thumbs/jimothy.jpg" alt="Jimothy: Prince of Ballard"></div>
-  <div><h3>Jimothy: Prince of Ballard</h3><div class="kind">Platformer &middot; 00:06:00</div><p>A caped raccoon runs the fences, climbs the lightpoles, crosses the rooftops, and gets home before dark.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/jimothy-prince-of-ballard/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Jimothy: Prince of Ballard</h3><div class="kind">Platformer &middot; 00:06:00</div><p>A caped raccoon runs the fences, climbs the lightpoles, crosses the rooftops, and gets home before dark.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Arrows and Space, Up to climb. Double-tap back to somersault.</dd></div><div><dt>Worth knowing</dt><dd>The sequel to JimoWEEEEEE!</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Jul 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/jimothy-prince-of-ballard/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="10">
+<article class="row" data-kind="Narrative" data-ch="10">
   <div class="time">02:15</div>
   <div><span class="chip">CH 11</span><img class="shot" loading="lazy" src="assets/thumbs/oregon-fail.jpg" alt="Oregon Fail"></div>
-  <div><h3>Oregon Fail</h3><div class="kind">Narrative &middot; 00:12:00</div><p>The off grid dream did not work out. The yurt was two grand a month. Tonight you drive the coughing bus back east.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/Oregon-Fail/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Oregon Fail</h3><div class="kind">Narrative &middot; 00:12:00</div><p>The off grid dream did not work out. The yurt was two grand a month. Tonight you drive the coughing bus back east.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Click your choices. Arrows or drag for the river crossing.</dd></div><div><dt>Worth knowing</dt><dd>Leave with $500, 50 snacks and a full tank.</dd></div><div><dt>Built with</dt><dd>Vanilla JavaScript</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/Oregon-Fail/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="11">
+<article class="row" data-kind="Toy" data-ch="11">
   <div class="time">02:39</div>
   <div><span class="chip">CH 12</span><img class="shot" loading="lazy" src="assets/thumbs/splice-lab.jpg" alt="Splice Lab"></div>
-  <div><h3>Splice Lab</h3><div class="kind">Toy &middot; 00:04:00</div><p>Stitch a head, a torso and some legs out of humans and aliens into one body. Then look at what you did.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/splice-lab/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Splice Lab</h3><div class="kind">Toy &middot; 00:04:00</div><p>Stitch a head, a torso and some legs out of humans and aliens into one body. Then look at what you did.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Tap a part to swap it. Space splices everything at once.</dd></div><div><dt>Worth knowing</dt><dd>Heads, torsos and legs mix freely.</dd></div><div><dt>Built with</dt><dd>HTML, illustrated parts</dd></div><div><dt>Last updated</dt><dd>Jun 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/splice-lab/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="12">
+<article class="row" data-kind="Platformer" data-ch="12">
   <div class="time">02:54</div>
   <div><span class="chip">CH 13</span><img class="shot" loading="lazy" src="assets/thumbs/kalevala-runo.jpg" alt="Runo"></div>
-  <div><h3>Runo</h3><div class="kind">Platformer &middot; 00:09:00</div><p>A Finnish myth drawn entirely in code. An egg cracks into a mountain range and a goddess sends the weather after you.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/kalevala-runo/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Runo</h3><div class="kind">Platformer &middot; 00:09:00</div><p>A Finnish myth drawn entirely in code. An egg cracks into a mountain range and a goddess sends the weather after you.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Arrows or WASD, Space to jump. Tap the glowing runes.</dd></div><div><dt>Worth knowing</dt><dd>Based on the Kalevala, verses included.</dd></div><div><dt>Built with</dt><dd>Phaser 3, no art files</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/kalevala-runo/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="13">
+<article class="row" data-kind="Rhythm" data-ch="13">
   <div class="time">03:11</div>
   <div><span class="chip">CH 14</span><img class="shot" loading="lazy" src="assets/thumbs/bass-is-the-place.jpg" alt="Bass Is the Place"></div>
-  <div><h3>Bass Is the Place</h3><div class="kind">Rhythm &middot; 00:04:00</div><p>Four glowing strings running out to a planet. Hit the fret bar clean and the planet gets bigger.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/bass-is-the-place/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Bass Is the Place</h3><div class="kind">Rhythm &middot; 00:04:00</div><p>Four glowing strings running out to a planet. Hit the fret bar clean and the planet gets bigger.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>D, F, J and K, or the touch pads.</dd></div><div><dt>Worth knowing</dt><dd>Mapped to a real Deluxxe track.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/bass-is-the-place/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="14">
+<article class="row" data-kind="Arcade" data-ch="14">
   <div class="time">03:27</div>
   <div><span class="chip">CH 15</span><img class="shot" loading="lazy" src="assets/thumbs/fisson.jpg" alt="FISSON"></div>
-  <div><h3>FISSON</h3><div class="kind">Arcade &middot; 00:03:00</div><p>One neutron into a drifting atom field. After that it is out of your hands.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/fisson/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>FISSON</h3><div class="kind">Arcade &middot; 00:03:00</div><p>One neutron into a drifting atom field. After that it is out of your hands.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>One tap per wave.</dd></div><div><dt>Worth knowing</dt><dd>Six waves, synced to the track.</dd></div><div><dt>Built with</dt><dd>HTML5 canvas</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/fisson/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="15">
+<article class="row" data-kind="Narrative" data-ch="15">
   <div class="time">03:42</div>
   <div><span class="chip">CH 16</span><img class="shot" loading="lazy" src="assets/thumbs/deep-dial-radio-hour.jpg" alt="Deep Dial Radio Hour"></div>
-  <div><h3>Deep Dial Radio Hour</h3><div class="kind">Narrative &middot; 00:03:00</div><p>Five scenes, five narrators, one story that will not stay on one station. Change the dial halfway and it carries on in a new accent.</p></div>
-  <div class="act"><a href="games/deep-dial-radio-hour/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Deep Dial Radio Hour</h3><div class="kind">Narrative &middot; 00:03:00</div><p>Five scenes, five narrators, one story that will not stay on one station. Change the dial halfway and it carries on in a new accent.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Pick a scene, press play, change stations whenever you like.</dd></div><div><dt>Worth knowing</dt><dd>Every sound is synthesised as you listen.</dd></div><div><dt>Built with</dt><dd>Web Audio, canvas</dd></div><div><dt>Last updated</dt><dd>Oct 2026</dd></div></dl></div>
+  <div class="act"><a href="games/deep-dial-radio-hour/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="16">
+<article class="row" data-kind="Search" data-ch="16">
   <div class="time">03:57</div>
   <div><span class="chip">CH 17</span><img class="shot" loading="lazy" src="assets/thumbs/chargers-san-diego.png" alt="Where in the World is Chargers, San Diego?"></div>
-  <div><h3>Where in the World is Chargers, San Diego?</h3><div class="kind">Search &middot; 00:05:00</div><p>A detective agency tracks a crew of five NFL players across a spinning globe. Drop a pin on the college, stadium or city each clue points to before the clock runs out.</p></div>
-  <div class="act"><a href="games/chargers-san-diego/" target="_blank" rel="noopener noreferrer">Play</a></div>
+  <div><h3>Where in the World is Chargers, San Diego?</h3><div class="kind">Search &middot; 00:05:00</div><p>A detective agency tracks a crew of five NFL players across a spinning globe. Drop a pin on the college, stadium or city each clue points to before the clock runs out.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Drag to spin the globe, click to drop your pin.</dd></div><div><dt>Worth knowing</dt><dd>Ten crews, a new one at random each run.</dd></div><div><dt>Built with</dt><dd>D3 globe</dd></div><div><dt>Last updated</dt><dd>Oct 2026</dd></div></dl></div>
+  <div class="act"><a href="games/chargers-san-diego/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
-<article class="row" data-ch="17">
+<article class="row" data-kind="Puzzle" data-ch="17">
   <div class="time">04:14</div>
   <div><span class="chip">CH 18</span><img class="shot" loading="lazy" src="assets/thumbs/ah-mah-day-us.jpg" alt="Ah Mah Day Us"></div>
-  <div><h3>Ah Mah Day Us</h3><div class="kind">Puzzle &middot; 00:12:00</div><p>Four rooms, one island machine. Turn the dials, breathe the pipes, balance the water clock, then read the seals back in lamp order and let it sing.</p></div>
-  <div class="act"><a href="https://kevin-sotka.github.io/ah-mah-day-us/" target="_blank" rel="noopener noreferrer">Play</a></div>
-</article>
-<article class="row dev">
-  <div class="time">04:30</div>
-  <div><span class="chip">COLOUR BARS</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div><h3>Oops I Spilled the Chocolate</h3><div class="kind">Physics &middot; In development</div><p>Tilt the world so a viscous river of chocolate winds around shelves and paddles into the waiting cup.</p></div>
-  <div class="act">Not yet</div>
-</article>
-<article class="row dev">
-  <div class="time">&mdash;</div>
-  <div><span class="chip">SEE GUIDE</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div><h3>Twelve more in development</h3><div class="kind">Designed, never built</div>
-  <p>Knew Ear, Dee Over Gee, Longhair, It&rsquo;s That Time Again, Mood Bindigo, Westline, Tow Jam &amp; Merle, Sniffle Eepagus, Big Dawg N Sexyyy, Again Again, Drive to Hood, Friendo, Eonweaver.</p></div>
-  <div class="act">On paper</div>
+  <div><h3>Ah Mah Day Us</h3><div class="kind">Puzzle &middot; 00:12:00</div><p>Four rooms, one island machine. Turn the dials, breathe the pipes, balance the water clock, then read the seals back in lamp order and let it sing.</p><dl class="spec"><div class="wide"><dt>How to play</dt><dd>Turn the rings, tap the pipes, hang the weights.</dd></div><div><dt>Worth knowing</dt><dd>The pipes and seals are redrawn every session.</dd></div><div><dt>Built with</dt><dd>HTML, Web Audio</dd></div><div><dt>Last updated</dt><dd>Sep 2026</dd></div></dl></div>
+  <div class="act"><a href="https://kevin-sotka.github.io/ah-mah-day-us/" target="_blank" rel="noopener noreferrer">Play</a><button type="button" class="tune">Watch on the set</button></div>
 </article>
   </div></div>
+
+  <section class="sect"><div class="win">
+    <h2>In the room</h2>
+    <p class="lead">Every object around the set belongs to a game. Click one up there, or pick it here.</p>
+    <ul class="props">
+<li><button type="button" data-tune="0"><b>The bell with the glass on it</b><span>CH 01 &middot; Motif of the Cadence Collective</span></button></li>
+<li><button type="button" data-tune="1"><b>The framed certificate</b><span>CH 02 &middot; MEATBAG MADE: The Mother Frequency</span></button></li>
+<li><button type="button" data-tune="2"><b>The old books</b><span>CH 03 &middot; Riventide</span></button></li>
+<li><button type="button" data-tune="3"><b>The mounted salmon</b><span>CH 04 &middot; Lower Falls</span></button></li>
+<li><button type="button" data-tune="4"><b>The pipe wrench</b><span>CH 05 &middot; Mick the Plumber</span></button></li>
+<li><button type="button" data-tune="5"><b>The starling print</b><span>CH 06 &middot; Murmuration</span></button></li>
+<li><button type="button" data-tune="6"><b>The kingfisher on the antenna</b><span>CH 07 &middot; Halcyon</span></button></li>
+<li><button type="button" data-tune="7"><b>The birdhouse</b><span>CH 08 &middot; Dawn Chorus</span></button></li>
+<li><button type="button" data-tune="8"><b>The cat with the pool noodle</b><span>CH 09 &middot; Factory Cats</span></button></li>
+<li><button type="button" data-tune="9"><b>The raccoon in the cape</b><span>CH 10 &middot; Jimothy: Prince of Ballard</span></button></li>
+<li><button type="button" data-tune="10"><b>The little bus</b><span>CH 11 &middot; Oregon Fail</span></button></li>
+<li><button type="button" data-tune="11"><b>The jar</b><span>CH 12 &middot; Splice Lab</span></button></li>
+<li><button type="button" data-tune="12"><b>The egg and the mountains</b><span>CH 13 &middot; Runo</span></button></li>
+<li><button type="button" data-tune="13"><b>The record</b><span>CH 14 &middot; Bass Is the Place</span></button></li>
+<li><button type="button" data-tune="14"><b>The atom</b><span>CH 15 &middot; FISSON</span></button></li>
+<li><button type="button" data-tune="15"><b>The table radio</b><span>CH 16 &middot; Deep Dial Radio Hour</span></button></li>
+<li><button type="button" data-tune="16"><b>The globe</b><span>CH 17 &middot; Where in the World is Chargers, San Diego?</span></button></li>
+<li><button type="button" data-tune="17"><b>The organ pipes</b><span>CH 18 &middot; Ah Mah Day Us</span></button></li>
+    </ul>
+  </div></section>
+
+  <section class="sect"><div class="win">
+    <h2>Coming attractions</h2>
+    <p class="lead">Fourteen more in development. Some are rough drafts, some are still on paper.</p>
+    <div class="cards">
+<article class="card"><div class="kind">Physics &middot; On paper</div><h3>Oops I Spilled the Chocolate</h3><p>Tilt the world so a viscous river of chocolate winds around shelves, funnels, and paddles into the waiting cup. Score is percent collected.</p></article>
+<article class="card"><div class="kind">Search &middot; On paper</div><h3>Knew Ear</h3><p>A painterly attic in warm window light holds twelve tucked-away treasures. Each find adds an instrument layer to the ambient mix, so the room composes itself as you search.</p></article>
+<article class="card"><div class="kind">Sports &middot; On paper</div><h3>Dee Over Gee</h3><p>Disc golf over gravity. Arc a glowing disc through canyon wind toward chain baskets, three throws per hole, nine holes, par scoring. Touch and wind, not reflexes.</p></article>
+<article class="card"><div class="kind">Physics &middot; On paper</div><h3>Longhair</h3><p>A momentum glide through procedural wind canyons. Hold to dive and build speed, release to rise, with a twenty-segment ribbon of hair that makes your momentum readable at a glance.</p></article>
+<article class="card"><div class="kind">Arcade &middot; On paper</div><h3>It's That Time Again</h3><p>A Frogger homage with modern lighting. Cross five lanes of traffic and four of drifting river, and every clean crossing turns the season and reskins the whole road.</p></article>
+<article class="card"><div class="kind">Toy &middot; On paper</div><h3>Mood Bindigo</h3><p>A chill no-fail firefly light mixer. Shepherd red, green, and blue fireflies into clusters, blend their light additively, and deliver each blend to a lantern asking for that shade.</p></article>
+<article class="card"><div class="kind">Shooter &middot; On paper</div><h3>Westline</h3><p>A golden-hour western shooting gallery along a desert rail line. Quick-draw pop-up targets, ricochet trick shots off spinning signs, three timed rounds of score attack.</p></article>
+<article class="card"><div class="kind">Physics &middot; On paper</div><h3>Tow Jam &amp; Merle</h3><p>Haul Merle's fragile cargo on a springy tow rope over rolling hills. Manage momentum so the piano survives; too much bounce and it breaks.</p></article>
+<article class="card"><div class="kind">Arcade &middot; On paper</div><h3>Sniffle Eepagus</h3><p>Hold to inhale and pull goodies toward a round big-nosed critter, release to puff hazards away. Chunky pixel waves of snacks and pests, with inhale-versus-puff timing as the whole tension.</p></article>
+<article class="card"><div class="kind">Arcade &middot; On paper</div><h3>Big Dawg N Sexyyy</h3><p>A chunky neon dog auto-runs a three-lane city block. Swipe lanes to chain pickups into combo multipliers and pop the screen into full bloom when the combo runs hot.</p></article>
+<article class="card"><div class="kind">Puzzle &middot; Rough draft</div><h3>Again Again</h3><p>Slingshot an orb through 12 crystal chambers, ricocheting off angled walls to collect every gem in a single throw. Miss and the retry is instant.</p></article>
+<article class="card"><div class="kind">Racing &middot; Rough draft</div><h3>Drive to Hood</h3><p>An endless OutRun homage at dusk. Pseudo-3D segment road, weave three lanes of traffic, thread near misses for bonus, spin out but never hard fail while the sky melts gold to violet.</p></article>
+<article class="card"><div class="kind">Physics &middot; Rough draft</div><h3>Friendo</h3><p>Toss snacks with a gentle lob to befriend a shy meadow creature. Land them in its comfort ring to build trust until it hops onto the bench beside you. No fail state.</p></article>
+<article class="card"><div class="kind">Puzzle &middot; Rough draft</div><h3>Eonweaver</h3><p>Drag glowing threads star to star to weave eight sleeping constellations to life before the dawn meter fills.</p></article>
+    </div>
+  </div></section>
 
   <div class="credits"><div class="win">
     <div><h4>Produced by</h4><p>Hit Factory Games, a Meatbag Labs joint effort. Made in Vancouver, WA, by Kevin &amp; Odawni. Original Music by <a href="https://meatbagmade.com/the-deluxxe/" target="_blank" rel="noopener noreferrer">The Deluxxe</a>.</p></div>
@@ -284,7 +373,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
-<script>window.CHANNELS=[{"slug": "monotone-motif", "title": "Motif of the Cadence Collective", "kind": "RPG", "slot": "22:30", "runtime": "00:30:00", "url": "https://kevin-sotka.github.io/motif-of-the-cadence-collective/", "desc": "Music is magic, and the Unison Choir has sung an island into glass. Lead a four-piece band through a pixel art action RPG where every hit lands harder on the beat. Play the first island, Fernmouth, to a score by The Deluxxe."}, {"slug": "meatbag-made", "title": "MEATBAG MADE: The Mother Frequency", "kind": "RPG", "slot": "23:00", "runtime": "01:10:00", "url": "https://kevin-sotka.github.io/meatbag-made/", "desc": "Neo-Shenzhen, 2047. An institution interviews makers and stamps a seal certifying a human made the thing. A low-poly cyberpunk RPG from five points of view: timed party battles, a prison kiln, and the certification interview played from both sides of the table."}, {"slug": "riventide", "title": "Riventide", "kind": "Narrative", "slot": "00:00", "runtime": "00:20:00", "url": "https://kevin-sotka.github.io/riventide/", "desc": "A text based fantasy RPG. Choose your blood and your calling, then walk a hand built world of companions and consequence."}, {"slug": "lower-falls", "title": "Lower Falls", "kind": "Arcade", "slot": "00:18", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/lower-falls/", "desc": "The salmon run. Charge and time leaps up twelve waterfalls through moving gaps in the curtain, past a bear paw you can see coming."}, {"slug": "mick-the-plumber", "title": "Mick the Plumber", "kind": "Platformer", "slot": "00:34", "runtime": "00:08:00", "url": "https://kevin-sotka.github.io/mick-the-plumber/", "desc": "A flooded sewer and a wrench. Drain it, redirect it, then ride the jet up to the next ledge."}, {"slug": "murmuration", "title": "Murmuration", "kind": "Toy", "slot": "00:50", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/murmuration/", "desc": "Three hundred starlings, one falcon, and your finger. Draw a line through the dusk and the flock leans into it."}, {"slug": "halcyon", "title": "Halcyon", "kind": "Arcade", "slot": "01:09", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/halcyon/", "desc": "A kingfisher goes in at speed. The river bends the light, so the fish is never where you see it. Learn the lie, then tap."}, {"slug": "dawn-chorus", "title": "Dawn Chorus", "kind": "Rhythm", "slot": "01:26", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/dawn-chorus/", "desc": "Five in the morning in a watercolour forest. Echo each bird back and the sunrise arrives on time. Real field recordings."}, {"slug": "factory-cats", "title": "Factory Cats", "kind": "Arcade", "slot": "01:43", "runtime": "00:05:00", "url": "https://kevin-sotka.github.io/factory-cats/", "desc": "First person, pool noodle, abandoned chocolate factory. The cats are fine. They bounce."}, {"slug": "jimothy", "title": "Jimothy: Prince of Ballard", "kind": "Platformer", "slot": "01:57", "runtime": "00:06:00", "url": "https://kevin-sotka.github.io/jimothy-prince-of-ballard/", "desc": "A caped raccoon runs the fences, climbs the lightpoles, crosses the rooftops, and gets home before dark."}, {"slug": "oregon-fail", "title": "Oregon Fail", "kind": "Narrative", "slot": "02:15", "runtime": "00:12:00", "url": "https://kevin-sotka.github.io/Oregon-Fail/", "desc": "The off grid dream did not work out. The yurt was two grand a month. Tonight you drive the coughing bus back east."}, {"slug": "splice-lab", "title": "Splice Lab", "kind": "Toy", "slot": "02:39", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/splice-lab/", "desc": "Stitch a head, a torso and some legs out of humans and aliens into one body. Then look at what you did."}, {"slug": "kalevala-runo", "title": "Runo", "kind": "Platformer", "slot": "02:54", "runtime": "00:09:00", "url": "https://kevin-sotka.github.io/kalevala-runo/", "desc": "A Finnish myth drawn entirely in code. An egg cracks into a mountain range and a goddess sends the weather after you."}, {"slug": "bass-is-the-place", "title": "Bass Is the Place", "kind": "Rhythm", "slot": "03:11", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/bass-is-the-place/", "desc": "Four glowing strings running out to a planet. Hit the fret bar clean and the planet gets bigger."}, {"slug": "fisson", "title": "FISSON", "kind": "Arcade", "slot": "03:27", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/fisson/", "desc": "One neutron into a drifting atom field. After that it is out of your hands."}, {"slug": "deep-dial-radio-hour", "title": "Deep Dial Radio Hour", "kind": "Narrative", "slot": "03:42", "runtime": "00:03:00", "url": "games/deep-dial-radio-hour/", "desc": "Five scenes, five narrators, one story that will not stay on one station. Change the dial halfway and it carries on in a new accent."}, {"slug": "chargers-san-diego", "title": "Where in the World is Chargers, San Diego?", "kind": "Search", "slot": "03:57", "runtime": "00:05:00", "url": "games/chargers-san-diego/", "desc": "A detective agency tracks a crew of five NFL players across a spinning globe. Drop a pin on the college, stadium or city each clue points to before the clock runs out."}, {"slug": "ah-mah-day-us", "title": "Ah Mah Day Us", "kind": "Puzzle", "slot": "04:14", "runtime": "00:12:00", "url": "https://kevin-sotka.github.io/ah-mah-day-us/", "desc": "Four rooms, one island machine. Turn the dials, breathe the pipes, balance the water clock, then read the seals back in lamp order and let it sing."}];
+<script>window.CHANNELS=[{"slug": "monotone-motif", "title": "Motif of the Cadence Collective", "kind": "RPG", "slot": "22:30", "runtime": "00:30:00", "url": "https://kevin-sotka.github.io/motif-of-the-cadence-collective/", "desc": "Music is magic, and the Unison Choir has sung an island into glass. Lead a four-piece band through a pixel art action RPG where every hit lands harder on the beat. Play the first island, Fernmouth, to a score by The Deluxxe.", "how": "WASD or arrows, J to attack, K to dash, U and I for abilities. Touch and gamepads work too."}, {"slug": "meatbag-made", "title": "MEATBAG MADE: The Mother Frequency", "kind": "RPG", "slot": "23:00", "runtime": "01:10:00", "url": "https://kevin-sotka.github.io/meatbag-made/", "desc": "Neo-Shenzhen, 2047. An institution interviews makers and stamps a seal certifying a human made the thing. A low-poly cyberpunk RPG from five points of view: timed party battles, a prison kiln, and the certification interview played from both sides of the table.", "how": "Arrows or WASD to move, Z to confirm, X to go back."}, {"slug": "riventide", "title": "Riventide", "kind": "Narrative", "slot": "00:00", "runtime": "00:20:00", "url": "https://kevin-sotka.github.io/riventide/", "desc": "A text based fantasy RPG. Choose your blood and your calling, then walk a hand built world of companions and consequence.", "how": "Read, then pick what you do next."}, {"slug": "lower-falls", "title": "Lower Falls", "kind": "Arcade", "slot": "00:18", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/lower-falls/", "desc": "The salmon run. Charge and time leaps up twelve waterfalls through moving gaps in the curtain, past a bear paw you can see coming.", "how": "Drag to swim, hold still to charge, let go to leap. Or arrows and Space."}, {"slug": "mick-the-plumber", "title": "Mick the Plumber", "kind": "Platformer", "slot": "00:34", "runtime": "00:08:00", "url": "https://kevin-sotka.github.io/mick-the-plumber/", "desc": "A flooded sewer and a wrench. Drain it, redirect it, then ride the jet up to the next ledge.", "how": "Arrows or WASD, Space to jump, Shift to run, hold J on a valve."}, {"slug": "murmuration", "title": "Murmuration", "kind": "Toy", "slot": "00:50", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/murmuration/", "desc": "Three hundred starlings, one falcon, and your finger. Draw a line through the dusk and the flock leans into it.", "how": "Draw with a finger or the mouse."}, {"slug": "halcyon", "title": "Halcyon", "kind": "Arcade", "slot": "01:09", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/halcyon/", "desc": "A kingfisher goes in at speed. The river bends the light, so the fish is never where you see it. Learn the lie, then tap.", "how": "One tap to dive."}, {"slug": "dawn-chorus", "title": "Dawn Chorus", "kind": "Rhythm", "slot": "01:26", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/dawn-chorus/", "desc": "Five in the morning in a watercolour forest. Echo each bird back and the sunrise arrives on time. Real field recordings.", "how": "Tap the branches to echo each bird."}, {"slug": "factory-cats", "title": "Factory Cats", "kind": "Arcade", "slot": "01:43", "runtime": "00:05:00", "url": "https://kevin-sotka.github.io/factory-cats/", "desc": "First person, pool noodle, abandoned chocolate factory. The cats are fine. They bounce.", "how": "WASD or arrows, mouse to look, click to swing, Q to switch noodles."}, {"slug": "jimothy", "title": "Jimothy: Prince of Ballard", "kind": "Platformer", "slot": "01:57", "runtime": "00:06:00", "url": "https://kevin-sotka.github.io/jimothy-prince-of-ballard/", "desc": "A caped raccoon runs the fences, climbs the lightpoles, crosses the rooftops, and gets home before dark.", "how": "Arrows and Space, Up to climb. Double-tap back to somersault."}, {"slug": "oregon-fail", "title": "Oregon Fail", "kind": "Narrative", "slot": "02:15", "runtime": "00:12:00", "url": "https://kevin-sotka.github.io/Oregon-Fail/", "desc": "The off grid dream did not work out. The yurt was two grand a month. Tonight you drive the coughing bus back east.", "how": "Click your choices. Arrows or drag for the river crossing."}, {"slug": "splice-lab", "title": "Splice Lab", "kind": "Toy", "slot": "02:39", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/splice-lab/", "desc": "Stitch a head, a torso and some legs out of humans and aliens into one body. Then look at what you did.", "how": "Tap a part to swap it. Space splices everything at once."}, {"slug": "kalevala-runo", "title": "Runo", "kind": "Platformer", "slot": "02:54", "runtime": "00:09:00", "url": "https://kevin-sotka.github.io/kalevala-runo/", "desc": "A Finnish myth drawn entirely in code. An egg cracks into a mountain range and a goddess sends the weather after you.", "how": "Arrows or WASD, Space to jump. Tap the glowing runes."}, {"slug": "bass-is-the-place", "title": "Bass Is the Place", "kind": "Rhythm", "slot": "03:11", "runtime": "00:04:00", "url": "https://kevin-sotka.github.io/bass-is-the-place/", "desc": "Four glowing strings running out to a planet. Hit the fret bar clean and the planet gets bigger.", "how": "D, F, J and K, or the touch pads."}, {"slug": "fisson", "title": "FISSON", "kind": "Arcade", "slot": "03:27", "runtime": "00:03:00", "url": "https://kevin-sotka.github.io/fisson/", "desc": "One neutron into a drifting atom field. After that it is out of your hands.", "how": "One tap per wave."}, {"slug": "deep-dial-radio-hour", "title": "Deep Dial Radio Hour", "kind": "Narrative", "slot": "03:42", "runtime": "00:03:00", "url": "games/deep-dial-radio-hour/", "desc": "Five scenes, five narrators, one story that will not stay on one station. Change the dial halfway and it carries on in a new accent.", "how": "Pick a scene, press play, change stations whenever you like."}, {"slug": "chargers-san-diego", "title": "Where in the World is Chargers, San Diego?", "kind": "Search", "slot": "03:57", "runtime": "00:05:00", "url": "games/chargers-san-diego/", "desc": "A detective agency tracks a crew of five NFL players across a spinning globe. Drop a pin on the college, stadium or city each clue points to before the clock runs out.", "how": "Drag to spin the globe, click to drop your pin."}, {"slug": "ah-mah-day-us", "title": "Ah Mah Day Us", "kind": "Puzzle", "slot": "04:14", "runtime": "00:12:00", "url": "https://kevin-sotka.github.io/ah-mah-day-us/", "desc": "Four rooms, one island machine. Turn the dials, breathe the pipes, balance the water clock, then read the seals back in lamp order and let it sing.", "how": "Turn the rings, tap the pipes, hang the weights."}];
 window.TEX={"monotone-motif": "assets/thumbs/monotone-motif.jpg", "meatbag-made": "assets/thumbs/meatbag-made.jpg", "riventide": "assets/thumbs/riventide.jpg", "lower-falls": "assets/thumbs/lower-falls.jpg", "murmuration": "assets/thumbs/murmuration.jpg", "halcyon": "assets/thumbs/halcyon.jpg", "dawn-chorus": "assets/thumbs/dawn-chorus.jpg", "factory-cats": "assets/thumbs/factory-cats.jpg", "jimothy": "assets/thumbs/jimothy.jpg", "oregon-fail": "assets/thumbs/oregon-fail.jpg", "splice-lab": "assets/thumbs/splice-lab.jpg", "kalevala-runo": "assets/thumbs/kalevala-runo.jpg", "mick-the-plumber": "assets/thumbs/mick-the-plumber.jpg", "bass-is-the-place": "assets/thumbs/bass-is-the-place.jpg", "fisson": "assets/thumbs/fisson.jpg", "deep-dial-radio-hour": "assets/thumbs/deep-dial-radio-hour.jpg", "chargers-san-diego": "assets/thumbs/chargers-san-diego.png", "ah-mah-day-us": "assets/thumbs/ah-mah-day-us.jpg"};</script>
 <script>window.LOOPS={"dawn-chorus": "assets/loops/dawn-chorus.mp4", "fisson": "assets/loops/fisson.mp4", "halcyon": "assets/loops/halcyon.mp4", "jimothy": "assets/loops/jimothy.mp4", "murmuration": "assets/loops/murmuration.mp4"};
 /* Promo still compositor. Title only. Each game gets its own typeface, because a
@@ -315,7 +404,19 @@ window.POSTER_ART = {
   "bass-is-the-place": {focus:[.50,.50], zoom:1.10, key:"#9B6BFF", warm:"#FF5CA8",
                         font:'400 %SIZE%px "Monoton", cursive',                        track:'3px',  ink:"#FFE9FA"},
   "fisson":            {focus:[.50,.50], zoom:1.14, key:"#5EE7FF", warm:"#FF6A2B",
-                        font:'400 %SIZE%px "Michroma", sans-serif',                    track:'4px',  ink:"#E8FEFF"}
+                        font:'400 %SIZE%px "Michroma", sans-serif',                    track:'4px',  ink:"#E8FEFF"},
+  "meatbag-made":      {focus:[.50,.50], zoom:1.12, key:"#22D3EE", warm:"#FF5C39",
+                        font:'800 %SIZE%px "Orbitron", sans-serif',                    track:'1px',  ink:"#FFEFE6"},
+  "riventide":         {focus:[.50,.50], zoom:1.10, key:"#4C8DFF", warm:"#E0B060",
+                        font:'700 %SIZE%px "Cinzel", Georgia, serif',                  track:'6px',  ink:"#F3E9D2"},
+  "lower-falls":       {focus:[.50,.50], zoom:1.10, key:"#38BDF8", warm:"#FF8A5C",
+                        font:'400 %SIZE%px "Righteous", Impact, sans-serif',           track:'3px',  ink:"#F0FBFF"},
+  "deep-dial-radio-hour":{focus:[.50,.50], zoom:1.08, key:"#2DD4BF", warm:"#FFC46B",
+                        font:'italic 700 %SIZE%px "Playfair Display", Georgia, serif', track:'0px',  ink:"#FFF3DA"},
+  "chargers-san-diego":{focus:[.50,.50], zoom:1.10, key:"#4C8DFF", warm:"#FFD23F",
+                        font:'400 %SIZE%px "Titan One", Impact, sans-serif',           track:'0px',  ink:"#FFF4CC"},
+  "ah-mah-day-us":     {focus:[.50,.50], zoom:1.08, key:"#62D4B8", warm:"#E8B04A",
+                        font:'400 %SIZE%px "Marcellus", Georgia, serif',               track:'8px',  ink:"#FBF1DA"}
 };
 
 /* canvas does not load webfonts on demand, so ask for each face explicitly */
@@ -490,6 +591,8 @@ function envTexture(){
   var w = x.createRadialGradient(432,104,10,432,104,168);
   w.addColorStop(0,'rgba(255,170,80,.46)'); w.addColorStop(1,'rgba(255,170,80,0)');
   x.fillStyle=w; x.fillRect(240,0,272,256);
+  // the map wraps, so carry the glow round the seam or it shows up as a hard bar on the glass
+  x.save(); x.translate(-512,0); x.fillRect(512,0,160,256); x.restore();
   var t = new THREE.CanvasTexture(c);
   t.mapping = THREE.EquirectangularReflectionMapping;
   t.encoding = THREE.sRGBEncoding;
@@ -510,6 +613,26 @@ var darkMetal = new THREE.MeshStandardMaterial({color:0x6a6d76, roughness:.42, m
 var knobMat = new THREE.MeshPhysicalMaterial({
   color:0x16161a, roughness:.34, metalness:.4, clearcoat:.6, clearcoatRoughness:.28,
   envMapIntensity:.6});
+
+/* walnut veneer for the cabinet, grain running side to side */
+function veneerTexture(){
+  var c=document.createElement('canvas'); c.width=c.height=1024;
+  var x=c.getContext('2d');
+  x.fillStyle='#6b4124'; x.fillRect(0,0,1024,1024);
+  for(var i=0;i<1500;i++){
+    var y=Math.random()*1024, amp=3+Math.random()*9, ph=Math.random()*6.283;
+    x.strokeStyle='rgba('+(Math.random()<.62?'38,20,9':'168,112,66')+','+(.04+Math.random()*.13)+')';
+    x.lineWidth=.6+Math.random()*2.4; x.beginPath();
+    for(var px=0;px<=1024;px+=64) x.lineTo(px, y+Math.sin(px/1024*6.283+ph)*amp);
+    x.stroke();
+  }
+  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(.24,.24); return t;
+}
+var veneer=veneerTexture();
+plasticDark.map=veneer; plasticDark.color.set(0x8a7a6c);
+plasticFace=new THREE.MeshPhysicalMaterial({map:veneer, color:0xb09a88, roughness:.5, metalness:0,
+  clearcoat:.35, clearcoatRoughness:.35, envMapIntensity:.3});
 
 /* ---------- geometry helpers ---------- */
 function rr(w,h,r){
@@ -622,50 +745,90 @@ glass.position.set(APX, APY, D/2 + .108); glass.scale.set(1.004,1.004,1.05);
 if(location.search.indexOf('noglass')>=0) glass.visible=false;   // A/B for the bright bar
 tv.add(glass);
 
-/* ---------- canvas-drawn panel details ---------- */
-function panelTexture(){
-  var c=document.createElement('canvas'); c.width=512; c.height=1024;
-  var x=c.getContext('2d');
-  x.fillStyle='#0f0d0b'; x.fillRect(0,0,512,1024);
-  x.strokeStyle='rgba(0,0,0,.9)'; x.lineWidth=10; x.strokeRect(5,5,502,1014);
-  x.strokeStyle='rgba(225,215,195,.62)'; x.fillStyle='rgba(238,230,212,.92)';
+/* ---------- control panel ----------
+   Everything here sits at FACE_Z or in front of it. Any lower and the cabinet hides it. */
+var FACE_Z = D/2 + .158, PX = 1.66;
+var DIAL_Y = .27, VOL_Y = -.86, STEP = Math.PI*300/180/(CH.length-1), FIRST = -150*Math.PI/180;
+var PANEL_W = 1.12, PANEL_H = 2.92, PANEL_Y = .02;
+var panelCanvas=document.createElement('canvas');
+var panelTex=new THREE.CanvasTexture(panelCanvas); panelTex.encoding=THREE.sRGBEncoding; panelTex.anisotropy=8;
+function drawPanel(){
+  var k=TIER==='high'?800:480, c=panelCanvas; c.width=PANEL_W*k; c.height=PANEL_H*k;
+  var x=c.getContext('2d'), X=function(v){ return (v+PANEL_W/2)*k; }, Y=function(v){ return (PANEL_Y+PANEL_H/2-v)*k; };
+  x.fillStyle='#17130f'; x.fillRect(0,0,c.width,c.height);
+  for(var i=0;i<900;i++){                       // brushed metal
+    x.fillStyle='rgba(255,240,215,'+Math.random()*.035+')'; x.fillRect(0,Math.random()*c.height,c.width,1); }
+  x.strokeStyle='rgba(214,176,104,.75)'; x.lineWidth=.008*k; x.strokeRect(.03*k,.03*k,c.width-.06*k,c.height-.06*k);
   x.textAlign='center'; x.textBaseline='middle';
-  // channel numerals in an arc around the big knob
-  x.font='600 34px Oswald, Arial Narrow, sans-serif';
-  var cx=256, cy=430, rad=168;
-  for(var i=0;i<11;i++){
-    var a=(-150 + i*30) * Math.PI/180;
-    var px=cx+Math.sin(a)*rad, py=cy-Math.cos(a)*rad;
-    x.fillText(String(i+1), px, py);
-    x.beginPath(); x.lineWidth=3;
-    x.moveTo(cx+Math.sin(a)*(rad-30), cy-Math.cos(a)*(rad-30));
-    x.lineTo(cx+Math.sin(a)*(rad-14), cy-Math.cos(a)*(rad-14));
-    x.stroke();
+  function ring(cy,r,n,from,step,num){
+    for(var i=0;i<n;i++){
+      var a=from+i*step, sx=Math.sin(a), sy=Math.cos(a), major=num||i%5===0;
+      x.strokeStyle='rgba(238,224,196,'+(major?.8:.4)+')'; x.lineWidth=.007*k;
+      x.beginPath(); x.moveTo(X(sx*(r-.075)),Y(cy+sy*(r-.075))); x.lineTo(X(sx*(r-(major?.035:.05))),Y(cy+sy*(r-(major?.035:.05)))); x.stroke();
+      if(num){ x.fillStyle='#f3e6cb'; x.font='600 '+.072*k+'px Oswald, Arial Narrow, sans-serif';
+        x.fillText(String(i+1),X(sx*(r+.015)),Y(cy+sy*(r+.015))); }
+    }
   }
-  x.font='500 26px Oswald, Arial Narrow, sans-serif';
-  x.fillStyle='rgba(215,205,185,.5)';
-  x.fillText('CHANNEL', cx, 646);
-  x.fillText('VOLUME', cx, 866);
-  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  ring(DIAL_Y,.485,CH.length,FIRST,STEP,true);
+  ring(VOL_Y,.37,21,-150*Math.PI/180,15*Math.PI/180,false);
+  x.fillStyle='rgba(226,196,136,.95)'; x.font='500 '+.066*k+'px Oswald, Arial Narrow, sans-serif';
+  try{ x.letterSpacing=.018*k+'px'; }catch(e){}
+  x.fillText('CHANNEL',X(0),Y(-.26)); x.fillText('VOLUME',X(0),Y(-1.2));
+  x.font='500 '+.046*k+'px Oswald, Arial Narrow, sans-serif'; x.fillStyle='rgba(226,214,190,.7)';
+  x.fillText('ON AIR',X(-.29),Y(-1.36)); x.fillText('SOLID STATE',X(.22),Y(-1.36));
+  panelTex.needsUpdate=true;
 }
-var panel = new THREE.Mesh(new THREE.PlaneGeometry(1.5,3.0),
-  new THREE.MeshStandardMaterial({map:panelTexture(), roughness:.62, metalness:.05}));
-panel.position.set(1.56, .02, D/2 + .135); tv.add(panel);
+drawPanel();
+var panel = new THREE.Mesh(new THREE.PlaneGeometry(PANEL_W,PANEL_H),
+  new THREE.MeshStandardMaterial({map:panelTex, roughness:.55, metalness:.2, envMapIntensity:.4}));
+panel.position.set(PX, PANEL_Y, FACE_Z); tv.add(panel);
+var onAir=new THREE.Mesh(new THREE.SphereGeometry(.028,14,10), new THREE.MeshBasicMaterial({color:0xff3a2a}));
+onAir.position.set(PX-.47,-1.34,FACE_Z+.005); tv.add(onAir);
+[[-.49,1.41],[.49,1.41],[.49,-1.37]].forEach(function(p){      // panel screws
+  var sc=new THREE.Mesh(new THREE.CylinderGeometry(.026,.03,.016,14), metal);
+  sc.rotation.x=Math.PI/2; sc.position.set(PX+p[0],p[1],FACE_Z+.006); tv.add(sc);
+  var sl=new THREE.Mesh(new THREE.BoxGeometry(.04,.007,.004), darkMetal);
+  sl.rotation.z=p[0]*2; sl.position.set(PX+p[0],p[1],FACE_Z+.016); tv.add(sl);
+});
 
-/* speaker grille under the tube */
+/* polished trim round the tube */
+var trimShape=rr(APW+.2,APH+.2,APR+.1); trimShape.holes.push(rrPath(APW+.08,APH+.08,APR+.04,0,0));
+var trim=new THREE.Mesh(new THREE.ExtrudeGeometry(trimShape,
+  {depth:.02, bevelEnabled:true, bevelThickness:.018, bevelSize:.016, bevelSegments:3, curveSegments:20}), metal);
+trim.position.set(APX,APY,FACE_Z-.01); tv.add(trim);
+
+/* speaker cloth behind slats, under the tube */
 function grilleTexture(){
-  var c=document.createElement('canvas'); c.width=512; c.height=128;
+  var c=document.createElement('canvas'); c.width=1024; c.height=112;
   var x=c.getContext('2d');
-  x.fillStyle='#1d1710'; x.fillRect(0,0,512,128);
-  x.fillStyle='#0a0806';
-  for(var yy=8; yy<128; yy+=13) for(var xx=8; xx<512; xx+=13){
-    x.beginPath(); x.arc(xx + (Math.floor(yy/13)%2?6:0), yy, 3.4, 0, 6.3); x.fill();
-  }
-  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  x.fillStyle='#2a2015'; x.fillRect(0,0,1024,112);
+  for(var yy=0; yy<112; yy+=4) for(var xx=0; xx<1024; xx+=4){
+    x.fillStyle=((xx+yy)/4)%2?'rgba(190,150,92,.34)':'rgba(0,0,0,.4)'; x.fillRect(xx,yy,3,3); }
+  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t;
 }
-var grille = new THREE.Mesh(new THREE.PlaneGeometry(2.94,.36),
-  new THREE.MeshStandardMaterial({map:grilleTexture(), roughness:.85, metalness:.05}));
-grille.position.set(APX, -1.42, D/2 + .135); tv.add(grille);
+var grille = new THREE.Mesh(new THREE.PlaneGeometry(2.94,.3),
+  new THREE.MeshStandardMaterial({map:grilleTexture(), roughness:.9}));
+grille.position.set(APX, -1.41, FACE_Z); tv.add(grille);
+for(var gs=0; gs<5; gs++){
+  var slat=new THREE.Mesh(new THREE.BoxGeometry(2.96,.018,.03), plasticFace);
+  slat.position.set(APX,-1.53+gs*.06,FACE_Z+.012); tv.add(slat);
+}
+
+/* the maker's badge */
+var badgeCanvas=document.createElement('canvas'); badgeCanvas.width=768; badgeCanvas.height=96;
+var badgeTex=new THREE.CanvasTexture(badgeCanvas); badgeTex.encoding=THREE.sRGBEncoding; badgeTex.anisotropy=8;
+function drawBadge(){
+  var x=badgeCanvas.getContext('2d'); x.clearRect(0,0,768,96);
+  x.textAlign='center'; x.textBaseline='middle'; x.font='400 62px Righteous, Oswald, sans-serif';
+  try{ x.letterSpacing='7px'; }catch(e){}
+  x.fillStyle='rgba(0,0,0,.65)'; x.fillText('Hit Factory',387,53);
+  var g=x.createLinearGradient(0,18,0,80); g.addColorStop(0,'#fff0c4'); g.addColorStop(.5,'#d3a452'); g.addColorStop(1,'#8b6326');
+  x.fillStyle=g; x.fillText('Hit Factory',384,49); badgeTex.needsUpdate=true;
+}
+drawBadge();
+var badge=new THREE.Mesh(new THREE.PlaneGeometry(1.44,.18), new THREE.MeshStandardMaterial({map:badgeTex,
+  transparent:true, roughness:.35, metalness:.3, depthWrite:false}));
+badge.position.set(APX,1.44,FACE_Z+.004); tv.add(badge);
 
 /* channel readout window */
 var readoutCanvas = document.createElement('canvas');
@@ -683,13 +846,13 @@ function drawReadout(n){
 }
 var readout = new THREE.Mesh(new THREE.PlaneGeometry(.62,.31),
   new THREE.MeshBasicMaterial({map:readoutTex}));
-readout.position.set(1.56, 1.16, D/2 + .20); tv.add(readout);
+readout.position.set(PX, 1.13, D/2 + .20); tv.add(readout);
 var readoutRim = new THREE.Mesh(new THREE.BoxGeometry(.74,.42,.07), darkMetal);
-readoutRim.position.set(1.56, 1.16, D/2 + .16); tv.add(readoutRim);
+readoutRim.position.set(PX, 1.13, D/2 + .16); tv.add(readoutRim);
 
 /* ---------- the dial ---------- */
 var knob = new THREE.Group();
-knob.position.set(1.56, .27, D/2 + .20); tv.add(knob);
+knob.position.set(PX, DIAL_Y, D/2 + .24); tv.add(knob);
 var knobBody = new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.2,48,1,false), knobMat);
 knobBody.rotation.x = Math.PI/2; knob.add(knobBody);
 // fluted grip
@@ -702,13 +865,13 @@ for(var f=0; f<24; f++){
 var knobFace = new THREE.Mesh(new THREE.CircleGeometry(.29,40), new THREE.MeshStandardMaterial({
   color:0x121216, roughness:.3, metalness:.5}));
 knobFace.position.z=.101; knob.add(knobFace);
-var pointer = new THREE.Mesh(new THREE.BoxGeometry(.05,.24,.03), metal);
+var pointer = new THREE.Mesh(new THREE.BoxGeometry(.045,.24,.03), new THREE.MeshStandardMaterial({color:0xf0dfba, roughness:.5}));
 pointer.position.set(0,.17,.115); knob.add(pointer);
 
 var volKnob = new THREE.Mesh(new THREE.CylinderGeometry(.21,.24,.16,40), knobMat);
-volKnob.rotation.x=Math.PI/2; volKnob.position.set(1.56,-.86,D/2+.19); tv.add(volKnob);
-var volPtr = new THREE.Mesh(new THREE.BoxGeometry(.035,.15,.03), metal);
-volPtr.position.set(1.56,-.78,D/2+.27); volPtr.rotation.z=.5; tv.add(volPtr);
+volKnob.rotation.x=Math.PI/2; volKnob.position.set(PX,VOL_Y,D/2+.21); tv.add(volKnob);
+var volPtr = new THREE.Mesh(new THREE.BoxGeometry(.03,.15,.03), new THREE.MeshStandardMaterial({color:0xf0dfba, roughness:.5}));
+volPtr.position.set(PX-.045,VOL_Y+.075,D/2+.295); volPtr.rotation.z=.54; tv.add(volPtr);
 
 /* rabbit ears: both rods leave the same base and open into a V, UHF loop on one side */
 var antBase = new THREE.Group();
@@ -761,23 +924,38 @@ var FLOOR_Y = 0, CART_TOP = 4.9, WALL_Z = -9.5;
 tv.position.y = CART_TOP + 1.79;   /* feet down on the cart shelf */
 
 function woodPanelTexture(){
-  var c=document.createElement('canvas'); c.width=1024; c.height=512;
+  var hi=TIER==='high', S=hi?2:1, W=1024*S, H=1024*S, B=16, bw=W/B;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
-  x.fillStyle='#573620'; x.fillRect(0,0,1024,512);
-  for(var i=0;i<2600;i++){                      // grain
-    var gy=Math.random()*512, gx=Math.random()*1024, w=8+Math.random()*90;
-    x.strokeStyle='rgba('+(Math.random()<.5?'40,24,12':'150,105,62')+','+(0.03+Math.random()*0.09)+')';
-    x.lineWidth=0.6+Math.random()*1.9;
-    x.beginPath(); x.moveTo(gx,gy);
-    x.bezierCurveTo(gx+w*.3,gy-2,gx+w*.7,gy+2,gx+w,gy); x.stroke();
+  for(var b=0;b<B;b++){                         // every board has its own tone, grain and knots
+    var x0=b*bw, tone=Math.random();
+    x.save(); x.beginPath(); x.rect(x0,0,bw,H); x.clip();
+    x.fillStyle='rgb('+Math.round(80+tone*20)+','+Math.round(48+tone*14)+','+Math.round(27+tone*9)+')'; x.fillRect(x0,0,bw,H);
+    var knots=[]; if(Math.random()<.6) knots.push([x0+bw*(.3+Math.random()*.4), H*(.12+Math.random()*.76), (5+Math.random()*5)*S]);
+    for(var i=0;i<54;i++){
+      var gx=x0+Math.random()*bw, amp=(1+Math.random()*3)*S, ph=Math.random()*6.283;
+      x.strokeStyle='rgba('+(Math.random()<.6?'34,19,9':'158,108,64')+','+(.07+Math.random()*.2)+')';
+      x.lineWidth=(.5+Math.random()*1.5)*S; x.beginPath();
+      for(var y=0;y<=H;y+=16*S){
+        var px=gx+Math.sin(y/H*12.566+ph)*amp;
+        knots.forEach(function(k){              // the grain parts round a knot
+          var d=(y-k[1])/(k[2]*3.2), o=px-k[0]; px+=(o<0?-1:1)*k[2]*1.5*Math.exp(-d*d)*Math.exp(-Math.abs(o)/(k[2]*3)); });
+        x.lineTo(px,y);
+      }
+      x.stroke();
+    }
+    knots.forEach(function(k){
+      for(var r=1;r>0;r-=.2){ x.fillStyle='rgba('+(r>.5?'58,31,14':'26,13,6')+',.5)';
+        x.beginPath(); x.ellipse(k[0],k[1],k[2]*r,k[2]*1.5*r,0,0,6.3); x.fill(); } });
+    x.restore();
   }
-  for(var g=0; g<=1024; g+=64){                 // the grooves that make it panelling
-    x.strokeStyle='rgba(24,13,6,.85)'; x.lineWidth=4;
-    x.beginPath(); x.moveTo(g,0); x.lineTo(g,512); x.stroke();
-    x.strokeStyle='rgba(214,164,104,.34)'; x.lineWidth=2;
-    x.beginPath(); x.moveTo(g+4,0); x.lineTo(g+4,512); x.stroke();
+  for(var g=0; g<=W; g+=bw){                    // the grooves that make it panelling
+    x.fillStyle='rgba(16,8,4,.92)'; x.fillRect(g-2.4*S,0,4.8*S,H);
+    x.fillStyle='rgba(214,164,104,.30)'; x.fillRect(g+2.4*S,0,1.4*S,H);
+    for(var n=0;n<2;n++){ x.fillStyle='rgba(12,7,4,.8)';                   // nail heads
+      x.beginPath(); x.arc(g+9*S,H*(.25+n*.5),1.7*S,0,6.3); x.fill(); }
   }
-  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
+  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8;
   t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(4,2);
   return t;
 }
@@ -847,6 +1025,9 @@ cFace.position.z=.1; wallClock.add(cFace);
 var cRim = new THREE.Mesh(new THREE.TorusGeometry(1.52,.16,12,48),
   new THREE.MeshStandardMaterial({color:0x33200f, roughness:.5}));
 cRim.position.z=.1; wallClock.add(cRim);
+var secondHand=new THREE.Group(); secondHand.position.z=.12; wallClock.add(secondHand);
+(function(){ var s=new THREE.Mesh(new THREE.BoxGeometry(.03,1.35,.01), new THREE.MeshStandardMaterial({color:0xa8281c, roughness:.5}));
+  s.position.y=.5; secondHand.add(s); })();
 for(var k=0;k<16;k++){                      // sunburst spokes
   var a=k*Math.PI/8;
   var spk=new THREE.Mesh(new THREE.ConeGeometry(.10,1.5,6),
@@ -1001,12 +1182,12 @@ function lightBoxTexture(word, seed){
   return {tex:t, tint:new THREE.Color(GEL[(seed*2)%GEL.length][0])};
 }
 
-var LIGHTBOXES=[];
+var LIGHTBOXES=[], signs=new THREE.Group(); scene.add(signs);
 var boxMetal=new THREE.MeshStandardMaterial({color:0x1e1c1b, roughness:.42, metalness:.75, envMapIntensity:.5});
 function makeLightBox(word, seed, px, py, rot, bw){
   var bh=bw*302/1024, bd=0.26;
   var grp=new THREE.Group();
-  grp.position.set(px, py, WALL_Z+0.16); grp.rotation.z=rot; scene.add(grp);
+  grp.position.set(px, py, 0.16); grp.rotation.z=rot; signs.add(grp);
   var shell=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd), boxMetal);
   grp.add(shell);
   var built=lightBoxTexture(word, seed);
@@ -1026,12 +1207,12 @@ function makeLightBox(word, seed, px, py, rot, bw){
       blending:THREE.AdditiveBlending, depthWrite:false}));
   halo.position.z=-bd/2-0.02; grp.add(halo);        /* behind the box, on the wall */
   var lamp=new THREE.PointLight(built.tint.clone().lerp(new THREE.Color(0xfff0d8),0.45), 2.4, 11, 2);
-  lamp.position.set(px, py, WALL_Z+1.5); scene.add(lamp);
+  lamp.position.set(px, py, 1.5); signs.add(lamp);
   return grp;
 }
-makeLightBox('HIT',     0, -8.05, 9.62,  0.050, 3.45);
-makeLightBox('FACTORY', 3, -8.05, 7.90, -0.032, 3.45);
-makeLightBox('GAMES',   6, -8.05, 6.18,  0.042, 3.45);
+makeLightBox('HIT',     0, 0, 1.72,  0.050, 3.45);
+makeLightBox('FACTORY', 3, 0, 0, -0.032, 3.45);
+makeLightBox('GAMES',   6, 0, -1.72,  0.042, 3.45);
 
 /* the panels are drawn with real display faces, so redraw once the fonts are in */
 window.refreshLightBoxes = function(){
@@ -1057,6 +1238,303 @@ var cartTube = new THREE.MeshStandardMaterial({color:0x1a1a1e, roughness:.42, me
   leg.position.set(p[0],(CART_TOP-.5)/2+.5,p[1]); cart.add(leg);
   var caster=new THREE.Mesh(new THREE.SphereGeometry(.30,14,12), cartTube);
   caster.position.set(p[0],.30,p[1]); cart.add(caster);
+});
+
+/* ================= the props =================
+   Every object in the room belongs to a game. Click one and the set tunes to it.
+   All of it is primitives and canvas drawings, same as the rest of the room. */
+var PROPS=[], ANIM=[];
+function mat(c, rough, metalness, extra){
+  var m={color:c, roughness:rough===undefined?.6:rough, metalness:metalness||0, envMapIntensity:.35};
+  for(var k in (extra||{})) m[k]=extra[k];
+  return new THREE.MeshStandardMaterial(m);
+}
+function put(g, geo, m, x, y, z, rx, ry, rz){
+  var o=new THREE.Mesh(geo,m); o.position.set(x||0,y||0,z||0); o.rotation.set(rx||0,ry||0,rz||0);
+  g.add(o); return o;
+}
+function box(w,h,d){ return new THREE.BoxGeometry(w,h,d); }
+function cyl(a,b,h,s){ return new THREE.CylinderGeometry(a,b,h,s||20); }
+function ball(r,s){ return new THREE.SphereGeometry(r,s||20,Math.round((s||20)*.7)); }
+function canvasTex(w,h,draw){
+  var c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
+  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=4; return t;
+}
+/* wraps a finished group in one invisible box, so picking never walks the real geometry */
+function prop(slug, parent, x, y, z, scale, build){
+  var g=new THREE.Group(); build(g);
+  var b=new THREE.Box3().setFromObject(g), s=b.getSize(new THREE.Vector3()), c=b.getCenter(new THREE.Vector3());
+  var hit=new THREE.Mesh(box(s.x,s.y,s.z), new THREE.MeshBasicMaterial());
+  hit.visible=false; hit.position.copy(c); hit.userData.slug=slug; g.add(hit);
+  g.position.set(x,y,z); g.scale.setScalar(scale); parent.add(g); PROPS.push(hit);
+  return g;
+}
+var brass=mat(0xb58a3c,.34,.85,{envMapIntensity:.8}), walnut=mat(0x4a2c17,.55), black=mat(0x0d0d10,.4),
+    cream=mat(0xd9ccb0,.6);
+
+/* ---------- shelves, right of the set ---------- */
+var shelves=new THREE.Group(); scene.add(shelves);
+var SHELF=[1.45,-1.45];
+SHELF.forEach(function(y){
+  put(shelves, box(5.7,.13,1.05), walnut, 0,y-.065,.55);
+  put(shelves, box(5.7,.03,.03), brass, 0,y-.02,1.085);
+  [-2.2,2.2].forEach(function(x){
+    put(shelves, box(.09,.5,.06), brass, x,y-.36,.05);
+    put(shelves, box(.07,.06,.8), brass, x,y-.17,.42);
+  });
+  var sh=put(shelves, new THREE.PlaneGeometry(6.3,1.5), new THREE.MeshBasicMaterial({transparent:true,
+    depthWrite:false, map:canvasTex(64,128,function(x,w,h){
+      var g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,.62)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle=g; x.fillRect(0,0,w,h); })}), 0,y-.88,.02);
+  sh.renderOrder=1;
+});
+var shelfLamp=new THREE.PointLight(0xffc98a, 2.1, 13, 1.7);
+shelfLamp.position.set(-.4,2.6,3.4); shelves.add(shelfLamp);
+var COL=[-2.2,-1.1,0,1.1,2.2];
+
+/* CH 15, the table radio */
+prop('deep-dial-radio-hour', shelves, COL[0],SHELF[0],.55,1, function(g){
+  put(g, box(1.02,.7,.46), walnut, 0,.38,0);
+  put(g, box(.94,.62,.02), mat(0x1c120a,.8), 0,.38,.235);
+  for(var i=0;i<9;i++) put(g, box(.016,.4,.02), brass, -.4+i*.048,.38,.25);
+  put(g, new THREE.CircleGeometry(.2,32), new THREE.MeshBasicMaterial({map:canvasTex(256,256,function(x){
+    x.fillStyle='#ffcf7a'; x.fillRect(0,0,256,256); x.strokeStyle=x.fillStyle='#3a1c06'; x.lineWidth=4;
+    x.font='600 26px Oswald, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+    [55,70,90,110,130,160].forEach(function(n,i){ var a=(-120+i*48)*Math.PI/180;
+      x.fillText(n,128+Math.sin(a)*84,128-Math.cos(a)*84); });
+    x.font='600 22px Oswald, sans-serif'; x.fillText('AM',128,176); })}), .24,.42,.25);
+  put(g, new THREE.TorusGeometry(.205,.018,8,36), brass, .24,.42,.252);
+  var n=new THREE.Group(); n.position.set(.24,.42,.262); g.add(n);
+  put(n, box(.012,.15,.008), mat(0xb3201a), 0,.07,0);
+  ANIM.push(function(t){ n.rotation.z=Math.sin(t*.21)*1.5+Math.sin(t*.53)*.4; });
+  [.1,.38].forEach(function(x){ put(g, cyl(.045,.05,.06), brass, x,.13,.27, Math.PI/2); });
+  [-.4,.4].forEach(function(x){ put(g, box(.1,.04,.36), black, x,.02,0); });
+});
+/* CH 16, the globe */
+prop('chargers-san-diego', shelves, COL[1],SHELF[0],.55,1, function(g){
+  put(g, cyl(.2,.26,.07,28), walnut, 0,.035,0); put(g, cyl(.03,.03,.18,10), brass, 0,.15,0);
+  var tilt=new THREE.Group(); tilt.position.y=.62; tilt.rotation.z=-.41; g.add(tilt);
+  var e=put(tilt, ball(.36,32), mat(0xffffff,.45,0,{map:canvasTex(512,256,function(x){
+    x.fillStyle='#2f6f88'; x.fillRect(0,0,512,256);
+    x.fillStyle='#c9a45c'; x.strokeStyle='#7a5a28'; x.lineWidth=2;
+    [[[62,52],[120,38],[168,58],[150,92],[122,104],[128,126],[104,112],[84,84]],
+     [[132,128],[168,140],[176,164],[154,196],[142,222],[134,176],[124,146]],
+     [[236,58],[268,40],[300,54],[284,78],[250,84]],
+     [[238,96],[288,94],[312,124],[292,166],[274,192],[262,150],[236,126]],
+     [[304,48],[390,30],[462,50],[440,88],[400,96],[386,124],[362,98],[322,88]],
+     [[404,150],[448,146],[462,172],[430,186],[404,174]]].forEach(function(p){
+      x.beginPath(); p.forEach(function(q,i){ x[i?'lineTo':'moveTo'](q[0],q[1]); }); x.closePath(); x.fill(); x.stroke(); });
+    x.strokeStyle='rgba(255,255,255,.16)'; x.lineWidth=1;
+    for(var i=0;i<512;i+=32){ x.beginPath(); x.moveTo(i,0); x.lineTo(i,256); x.stroke(); }
+    for(i=0;i<256;i+=32){ x.beginPath(); x.moveTo(0,i); x.lineTo(512,i); x.stroke(); }
+  })}), 0,0,0);
+  put(tilt, new THREE.TorusGeometry(.41,.016,8,40,Math.PI*1.06), brass, 0,0,0, 0,0,-Math.PI/2);
+  ANIM.push(function(t){ e.rotation.y=t*.16; });
+});
+/* CH 17, the organ pipes */
+prop('ah-mah-day-us', shelves, COL[2],SHELF[0],.5,1, function(g){
+  put(g, box(.92,.2,.36), walnut, 0,.1,0); put(g, box(.96,.04,.4), brass, 0,.21,0);
+  [.52,.72,.96,1.12,.96,.72,.52].forEach(function(h,i){ var x=-.36+i*.12;
+    put(g, cyl(.05,.05,h,16), brass, x,.23+h/2,0); put(g, box(.05,.035,.02), black, x,.36,.045);
+    put(g, new THREE.CircleGeometry(.04,14), black, x,.232+h,0, -Math.PI/2); });
+});
+/* CH 14, the atom */
+prop('fisson', shelves, COL[3],SHELF[0],.55,1, function(g){
+  put(g, cyl(.16,.22,.08), black, 0,.04,0); put(g, cyl(.018,.018,.42,8), metal, 0,.26,0);
+  var a=new THREE.Group(); a.position.y=.66; g.add(a);
+  var hot=mat(0xff6a2b,.4,0,{emissive:0xff4a10,emissiveIntensity:.55}), cold=mat(0x5ee7ff,.4,0,{emissive:0x1aa8c8,emissiveIntensity:.55});
+  [[0,0,0],[.08,.05,.03],[-.07,.05,.04],[.02,-.08,.05],[-.05,-.04,-.06],[.06,-.03,-.06]].forEach(function(p,i){
+    put(a, ball(.075,14), i%2?cold:hot, p[0],p[1],p[2]); });
+  [0,1,2].forEach(function(i){ var o=new THREE.Group(); o.rotation.set(1.25,0,i*Math.PI/3*2,'ZXY'); a.add(o);
+    put(o, new THREE.TorusGeometry(.4,.009,6,48), metal);
+    var s=new THREE.Group(); o.add(s); put(s, ball(.04,12), cold, .4,0,0);
+    s.rotation.z=i*2; ANIM.push(function(t){ s.rotation.z=i*2+t*(1.1+i*.3); }); });
+});
+/* CH 07, the birdhouse */
+prop('dawn-chorus', shelves, COL[4],SHELF[0],.55,1, function(g){
+  put(g, box(.56,.6,.46), mat(0x7d9a7c,.7), 0,.32,0);
+  put(g, box(.52,.05,.62), mat(0xb4532e,.7), -.19,.74,0, 0,0,.72); put(g, box(.52,.05,.62), mat(0xb4532e,.7), .19,.74,0, 0,0,-.72);
+  put(g, new THREE.ConeGeometry(.39,.28,4,1), mat(0x7d9a7c,.7), 0,.75,0, 0,Math.PI/4);
+  put(g, new THREE.CircleGeometry(.115,24), black, 0,.42,.232); put(g, new THREE.TorusGeometry(.12,.016,8,28), brass, 0,.42,.233);
+  put(g, cyl(.018,.018,.22,8), walnut, 0,.22,.33, Math.PI/2);
+  var b=new THREE.Group(); b.position.set(0,.33,.38); g.add(b);
+  put(b, ball(.085,16), mat(0xc9572c,.7)); put(b, ball(.06,14), mat(0x5d4630,.7), 0,.1,.02);
+  put(b, new THREE.ConeGeometry(.016,.06,8), mat(0xe8b04a), 0,.1,.095, Math.PI/2);
+  [-.026,.026].forEach(function(x){ put(b, ball(.01,8), black, x,.115,.07); });
+  ANIM.push(function(t){ var k=Math.max(0,Math.sin(t*.9)); b.position.y=.33+Math.abs(Math.sin(t*7))*.018*(k>.8?1:0); });
+});
+/* CH 13, the record */
+prop('bass-is-the-place', shelves, COL[0],SHELF[1],.42,1, function(g){
+  g.rotation.x=-.12;
+  put(g, new THREE.CircleGeometry(.46,48), mat(0xffffff,.32,.1,{map:canvasTex(256,256,function(x){
+    x.fillStyle='#0b0b0d'; x.fillRect(0,0,256,256); x.strokeStyle='rgba(255,255,255,.13)'; x.lineWidth=1;
+    for(var r=50;r<126;r+=4){ x.beginPath(); x.arc(128,128,r,0,6.3); x.stroke(); }
+    x.fillStyle='#ff5ca8'; x.beginPath(); x.arc(128,128,40,0,6.3); x.fill(); })}), .24,.5,-.01);
+  put(g, box(.94,.94,.03), mat(0xffffff,.7,0,{map:canvasTex(256,256,function(x){
+    var s=x.createLinearGradient(0,0,0,256); s.addColorStop(0,'#160a33'); s.addColorStop(1,'#5b2a8c');
+    x.fillStyle=s; x.fillRect(0,0,256,256); x.fillStyle='#fff';
+    for(var i=0;i<60;i++) x.fillRect(Math.random()*256,Math.random()*150,1.6,1.6);
+    var p=x.createRadialGradient(110,80,6,128,96,52); p.addColorStop(0,'#ffd9a0'); p.addColorStop(1,'#d8407f');
+    x.fillStyle=p; x.beginPath(); x.arc(128,96,50,0,6.3); x.fill();
+    ['#4de1ff','#ffb443','#ff5ca8','#9b6bff'].forEach(function(c,i){ x.strokeStyle=c; x.lineWidth=4;
+      x.beginPath(); x.moveTo(122+i*4,150); x.lineTo(20+i*72,256); x.stroke(); }); })}), -.12,.49,.02);
+});
+/* CH 10, the bus */
+prop('oregon-fail', shelves, COL[1],SHELF[1],.6,1, function(g){
+  g.rotation.y=-.32;
+  var top=mat(0xe6dcc2,.4), low=mat(0xc7652c,.4), glassM=mat(0x26353d,.15,.3,{envMapIntensity:1});
+  put(g, box(.98,.25,.42), low, 0,.24,0); put(g, box(.94,.25,.4), top, 0,.48,0);
+  put(g, box(.86,.05,.34), top, 0,.62,0); put(g, box(1,.025,.44), cream, 0,.365,0);
+  for(var i=0;i<4;i++) put(g, box(.17,.14,.42), glassM, -.33+i*.22,.49,0);
+  put(g, box(.02,.15,.32), glassM, -.475,.49,0);
+  [-.13,.13].forEach(function(z){ put(g, cyl(.045,.045,.02,16), cream, -.495,.27,z, 0,0,Math.PI/2); });
+  [-.3,.3].forEach(function(x){ put(g, cyl(.11,.11,.46,20), black, x,.11,0, Math.PI/2); put(g, cyl(.05,.05,.47,14), metal, x,.11,0, Math.PI/2); });
+  put(g, box(.3,.13,.26), mat(0x6d4a2a,.8), -.14,.71,0); put(g, cyl(.06,.06,.3,12), mat(0x4d6b4a,.9), .2,.7,0, Math.PI/2);
+  put(g, box(.03,.05,.42), metal, -.505,.15,0);
+});
+/* CH 11, the jar */
+prop('splice-lab', shelves, COL[2],SHELF[1],.55,1, function(g){
+  put(g, cyl(.3,.3,.06,28), black, 0,.03,0); put(g, cyl(.29,.29,.09,28), metal, 0,.96,0);
+  var goo=mat(0x37c46c,.25,0,{transparent:true,opacity:.5,emissive:0x1f9a4c,emissiveIntensity:.7,depthWrite:false});
+  put(g, cyl(.255,.255,.76,28), goo, 0,.44,0);
+  put(g, new THREE.CylinderGeometry(.28,.28,.86,28,1,true), mat(0xcfeee0,.08,0,{transparent:true,opacity:.2,depthWrite:false,envMapIntensity:1.6}), 0,.49,0);
+  var a=new THREE.Group(); a.position.y=.44; g.add(a); var skin=mat(0x9fe08a,.6,0,{emissive:0x2c6b2a,emissiveIntensity:.5});
+  put(a, ball(.12,18), skin, 0,.13,0).scale.set(1,1.15,.9); put(a, cyl(.05,.075,.2,12), mat(0xe0a57e,.7), 0,-.05,0);
+  [-.045,.045].forEach(function(x){ put(a, ball(.034,10), black, x,.14,.1); put(a, cyl(.02,.02,.16,8), mat(0x3d5fa8,.7), x,-.2,0); });
+  ANIM.push(function(t){ a.position.y=.44+Math.sin(t*.8)*.03; a.rotation.y=Math.sin(t*.3)*.7; goo.emissiveIntensity=.7+Math.sin(t*1.7)*.2; });
+});
+/* CH 02, the books */
+prop('riventide', shelves, COL[3],SHELF[1],.5,1, function(g){
+  [[0x5a1f1c,.16,.86],[0x1f3a4d,.2,.98],[0x3d4a24,.13,.8],[0x4a2a52,.18,.92]].reduce(function(x,b){
+    var m=mat(b[0],.65); put(g, box(b[1],b[2],.6), m, x+b[1]/2,b[2]/2,0);
+    [.14,.22,.8].forEach(function(f){ put(g, box(b[1]+.006,.018,.6), brass, x+b[1]/2,b[2]*f,.004); });
+    put(g, new THREE.CircleGeometry(b[1]*.27,4), brass, x+b[1]/2,b[2]*.52,.304);
+    return x+b[1]+.012; }, -.42);
+  put(g, box(.17,.84,.58), mat(0x6b4a22,.7), .4,.42,0, 0,0,.13);
+});
+/* CH 04, the wrench */
+prop('mick-the-plumber', shelves, COL[4],SHELF[1],.5,1, function(g){
+  var red=mat(0xb52a1e,.42,.2), steel=mat(0x9a9da4,.35,.9,{envMapIntensity:.8});
+  var w=new THREE.Group(); w.position.set(.08,.03,0); w.rotation.set(-.16,0,.2); g.add(w);
+  put(w, box(.12,.82,.08), red, 0,.42,0); put(w, box(.17,.17,.1), red, 0,.86,0);
+  put(w, box(.26,.1,.09), steel, -.05,1.0,0); put(w, box(.07,.42,.07), steel, .085,.98,0);
+  put(w, box(.3,.1,.09), steel, -.03,1.2,0); put(w, cyl(.075,.075,.09,18), steel, .085,.84,0);
+  for(var i=0;i<5;i++){ put(w, box(.02,.03,.09), steel, -.15+i*.04,1.06,0); put(w, box(.02,.03,.09), steel, -.15+i*.04,1.14,0); }
+  put(g, cyl(.13,.13,.34,20), mat(0x3f7f45,.45,.3), -.28,.17,.08); put(g, cyl(.17,.17,.12,20), mat(0x3f7f45,.45,.3), -.28,.38,.08);
+  put(g, cyl(.12,.12,.01,20), black, -.28,.445,.08);
+});
+
+/* ---------- on top of the set ---------- */
+var TVTOP=H/2+.07;
+/* CH 09, the caped raccoon */
+prop('jimothy', tv, -1.55,TVTOP,.98,1, function(g){
+  var fur=mat(0x6d6a6c,.85), dark=mat(0x232126,.85), pale=mat(0xc9c3bb,.85), cape=mat(0xb3202e,.7,0,{side:THREE.DoubleSide});
+  g.rotation.y=.22;
+  put(g, ball(.2,20), fur, 0,.21,0).scale.set(1,1.08,.88); put(g, ball(.13,16), pale, 0,.19,.085).scale.set(1,1.1,.7);
+  put(g, ball(.165,20), fur, 0,.5,.02).scale.set(1.12,.92,.95);
+  [-1,1].forEach(function(s){
+    put(g, ball(.056,12), dark, s*.07,.515,.135).scale.set(1.25,.8,.6); put(g, ball(.018,8), cream, s*.066,.522,.17);
+    put(g, new THREE.ConeGeometry(.055,.1,10), dark, s*.115,.655,.01, 0,0,-s*.25);
+    put(g, ball(.062,12), dark, s*.1,.05,.12); put(g, cyl(.036,.045,.2,10), fur, s*.185,.27,.07, .3,0,s*.5); });
+  put(g, ball(.058,12), pale, 0,.462,.16); put(g, ball(.02,8), black, 0,.475,.215);
+  put(g, new THREE.CylinderGeometry(.13,.34,.44,20,1,true,Math.PI*.5,Math.PI), cape, 0,.2,-.02);
+  put(g, new THREE.TorusGeometry(.125,.026,8,24), cape, 0,.375,.02, Math.PI/2);
+  var tail=new THREE.Group(); tail.position.set(.24,.07,-.02); g.add(tail);
+  for(var i=0;i<6;i++) put(tail, ball(.068-i*.004,12), i%2?dark:fur, i*.06,i*i*.011,0);
+  ANIM.push(function(t){ tail.rotation.y=Math.sin(t*1.3)*.22; });
+});
+/* CH 08, the cat and the noodle */
+prop('factory-cats', tv, 1.0,TVTOP,.98,1, function(g){
+  var fur=mat(0xd98a3d,.8), pink=mat(0xff4f8b,.75), dk=mat(0xa85f22,.8);
+  g.rotation.y=-.3;
+  put(g, ball(.2,20), fur, 0,.19,0).scale.set(.95,1.05,1); put(g, ball(.15,20), fur, 0,.47,.06).scale.set(1.1,.95,.95);
+  [-1,1].forEach(function(s){ put(g, new THREE.ConeGeometry(.055,.12,4), fur, s*.095,.615,.05, 0,0,-s*.2);
+    put(g, ball(.026,10), mat(0x8fe06a,.2,0,{emissive:0x3a7a20,emissiveIntensity:.5}), s*.06,.49,.185); put(g, ball(.012,8), black, s*.06,.49,.208);
+    put(g, ball(.052,12), cream, s*.08,.04,.16); });
+  put(g, ball(.045,12), cream, 0,.435,.185); put(g, ball(.014,8), pink, 0,.455,.226);
+  for(var i=0;i<3;i++) put(g, box(.03,.075-Math.abs(i-1)*.02,.012), dk, (i-1)*.05,.57,.17, -.5);
+  var tail=new THREE.Group(); tail.position.set(-.16,.06,-.1); g.add(tail);
+  put(tail, new THREE.TorusGeometry(.17,.034,8,20,Math.PI*.8), fur, -.1,.12,0, 0,0,-1.1);
+  ANIM.push(function(t){ tail.rotation.z=Math.sin(t*1.1)*.16; });
+  put(g, new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(.2,.05,.2),new THREE.Vector3(.44,.5,.1),new THREE.Vector3(.36,1.0,0)),16,.05,12), pink);
+});
+/* these two sit right in the glare of the tube, so take their paint down to suit */
+PROPS.slice(-2).forEach(function(h){ h.parent.traverse(function(o){
+  if(o.isMesh && o!==h){ o.material=o.material.clone(); o.material.color.multiplyScalar(.42); } }); });
+/* CH 06, the kingfisher, on the end of the left ear */
+prop('halcyon', antBase, -Math.sin(.55)*2.35, .16+Math.cos(.55)*2.35, -Math.sin(.16)*2.35, .8, function(g){
+  var blue=mat(0x1787b8,.45,0,{emissive:0x06303f}), rust=mat(0xd9702b,.6);
+  var b=new THREE.Group(); g.add(b);
+  put(b, ball(.13,18), blue, 0,.15,0, 0,0,-.5).scale.set(.95,1.35,.9); put(b, ball(.1,16), rust, .05,.13,.045).scale.set(.9,1.25,.85);
+  var h=new THREE.Group(); h.position.set(.07,.36,.01); b.add(h);
+  put(h, ball(.1,16), blue); put(h, new THREE.ConeGeometry(.03,.26,10), black, .2,-.01,0, 0,0,-Math.PI/2);
+  put(h, ball(.03,10), cream, .02,-.03,.082); put(h, ball(.017,8), black, .05,.02,.085);
+  put(b, box(.07,.17,.05), blue, -.12,-.03,0, 0,0,-.5);
+  ANIM.push(function(t){ h.rotation.z=Math.sin(t*.7)>.86?-.35:0; h.rotation.y=Math.sin(t*.37)>.3?.5:0; });
+});
+
+/* ---------- on the wall ---------- */
+/* CH 01, the Rootbell, hung beside the clock with the glass still growing on it */
+var bellHook=new THREE.Group(); scene.add(bellHook);
+prop('monotone-motif', bellHook, 0,0,.02,1, function(g){
+  var ice=mat(0x5eead4,.12,0,{emissive:0x1c8f80,emissiveIntensity:.55,transparent:true,opacity:.86,envMapIntensity:1.2});
+  put(g, box(.3,.62,.08), walnut, 0,1.02,.04);
+  put(g, box(.07,.07,.66), brass, 0,1.18,.36); put(g, ball(.055,12), brass, 0,1.18,.7);
+  var s=new THREE.Group(); s.position.set(0,1.14,.52); g.add(s);
+  put(s, new THREE.TorusGeometry(.075,.018,8,20), brass, 0,-.07,0, 0,Math.PI/2);
+  var pts=[[.03,-.14],[.17,-.17],[.27,-.28],[.32,-.52],[.36,-.8],[.46,-1.02],[.54,-1.1],[.5,-1.14]].map(function(p){ return new THREE.Vector2(p[0],p[1]); });
+  put(s, new THREE.LatheGeometry(pts,36), mat(0xb58a3c,.3,.8,{envMapIntensity:.9,side:THREE.DoubleSide}));
+  [[.335,-.56],[.45,-.98]].forEach(function(r){ put(s, new THREE.TorusGeometry(r[0],.018,8,40), brass, 0,r[1],0, Math.PI/2); });
+  put(s, cyl(.016,.016,.5,8), black, 0,-.92,0); put(s, ball(.085,16), black, 0,-1.18,0);
+  [[-.4,-.92,.24,.17,.5],[-.3,-.74,.27,.12,.3],[-.46,-1.04,.2,.12,1],[.12,-.9,.42,.12,-.2],[.27,-1.0,.4,.16,-.5],[.4,-.98,.28,.1,-.9]].forEach(function(c){
+    put(s, new THREE.OctahedronGeometry(c[3]), ice, c[0],c[1],c[2], .2,.4,c[4]).scale.set(.55,1.5,.55); });
+  ANIM.push(function(t){ s.rotation.z=Math.sin(t*1.25)*.055; ice.emissiveIntensity=.55+Math.sin(t*1.6)*.25; });
+});
+function framed(parent, slug, x, y, w, h, frameM, tex){
+  return prop(slug, parent, x,y,.02,1, function(g){
+    put(g, box(w,h,.1), frameM, 0,0,.05); put(g, box(w-.13,h-.13,.02), cream, 0,0,.1);
+    put(g, new THREE.PlaneGeometry(w-.36,h-.36), mat(0xffffff,.6,0,{map:tex}), 0,0,.114);
+  });
+}
+var prints=new THREE.Group(); scene.add(prints);
+/* CH 05, starlings over a marsh */
+framed(prints,'murmuration',-1.12,0,2.05,1.65,walnut,canvasTex(384,288,function(x,w,h){
+  var g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#3a2f6b'); g.addColorStop(.55,'#d9704f'); g.addColorStop(1,'#f7c56b');
+  x.fillStyle=g; x.fillRect(0,0,w,h); x.fillStyle='#ffe9b0'; x.beginPath(); x.arc(276,214,20,0,6.3); x.fill();
+  x.fillStyle='#1b1226'; for(var i=0;i<300;i++){ var a=Math.random()*6.283, r=Math.sqrt(Math.random());
+    var px=170+Math.cos(a)*r*118, py=112+Math.sin(a)*r*42+Math.sin(px*.03)*26; x.fillRect(px,py,2.6,1.5); }
+  x.beginPath(); x.moveTo(0,h); for(i=0;i<=w;i+=8) x.lineTo(i,246+Math.sin(i*.05)*5+Math.random()*7); x.lineTo(w,h); x.fill(); }));
+/* CH 12, the egg and the mountains */
+framed(prints,'kalevala-runo',1.12,0,1.75,1.65,brass,canvasTex(320,288,function(x,w,h){
+  var g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#081326'); g.addColorStop(1,'#2d5a78');
+  x.fillStyle=g; x.fillRect(0,0,w,h);
+  ['rgba(70,230,170,.28)','rgba(90,150,255,.24)'].forEach(function(c,k){ x.strokeStyle=c; x.lineWidth=26;
+    x.beginPath(); for(var i=0;i<=w;i+=8) x.lineTo(i,46+k*30+Math.sin(i*.022+k)*18); x.stroke(); });
+  x.fillStyle='#142a3d'; x.beginPath(); x.moveTo(0,h);
+  [[0,210],[50,150],[86,190],[140,120],[196,196],[246,142],[320,214],[320,288]].forEach(function(p){ x.lineTo(p[0],p[1]); }); x.fill();
+  x.fillStyle='#f0d9a0'; x.beginPath(); x.ellipse(160,206,34,46,0,0,6.3); x.fill();
+  x.strokeStyle='#3a2a18'; x.lineWidth=3; x.beginPath(); x.moveTo(127,200); [[142,214],[152,196],[166,216],[178,198],[193,208]].forEach(function(p){ x.lineTo(p[0],p[1]); }); x.stroke(); }));
+var trophies=new THREE.Group(); scene.add(trophies);
+/* CH 01, the certificate */
+framed(trophies,'meatbag-made',3.5,.1,1.5,1.9,black,canvasTex(256,330,function(x,w,h){
+  x.fillStyle='#e9dfc6'; x.fillRect(0,0,w,h); x.strokeStyle='#7a6238'; x.lineWidth=5; x.strokeRect(12,12,w-24,h-24);
+  x.fillStyle='#2a2118'; x.textAlign='center'; x.font='700 23px Oswald, sans-serif';
+  x.fillText('CERTIFICATE',w/2,58); x.font='400 15px Oswald, sans-serif'; x.fillText('A HUMAN MADE THIS',w/2,84);
+  x.fillStyle='rgba(42,33,24,.35)'; for(var i=0;i<5;i++) x.fillRect(48,108+i*15,w-96-(i===4?60:0),4);
+  x.fillStyle='#b3202e'; x.beginPath(); for(i=0;i<48;i++){ var r=i%2?46:39, a=i*Math.PI/24; x.lineTo(w/2+Math.cos(a)*r,240+Math.sin(a)*r); } x.fill();
+  x.fillStyle='#e9dfc6'; x.font='700 25px Oswald, sans-serif'; x.fillText('MB',w/2,249); }));
+/* CH 03, the salmon */
+prop('lower-falls', trophies, -3.6,.45,.02,1, function(g){
+  put(g, cyl(.62,.66,.12,36), walnut, 0,0,.06, Math.PI/2).scale.set(1.75,1,1);
+  var s=new THREE.Shape(); s.moveTo(-.98,.03); s.quadraticCurveTo(-.7,.27,-.2,.3); s.quadraticCurveTo(.4,.28,.72,.08);
+  s.lineTo(1.02,.3); s.quadraticCurveTo(.9,.02,1.02,-.26); s.lineTo(.72,-.06); s.quadraticCurveTo(.3,-.26,-.3,-.25); s.quadraticCurveTo(-.8,-.2,-.98,.03);
+  var red=mat(0xb5402f,.38,.15,{envMapIntensity:.7}), green=mat(0x4f6b45,.45);
+  put(g, new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:true,bevelThickness:.09,bevelSize:.03,bevelSegments:4,curveSegments:12}), red, 0,0,.2, 0,0,.1);
+  put(g, ball(.25,20), green, -.72,-.05,.27, 0,0,.1).scale.set(1.15,.82,.56);
+  put(g, ball(.04,10), cream, -.8,.02,.41); put(g, ball(.022,8), black, -.8,.02,.445);
+  put(g, new THREE.ConeGeometry(.13,.24,4), green, -.05,.33,.26, 0,0,-.4).scale.z=.25;
+  put(g, new THREE.ConeGeometry(.1,.26,4), green, -.36,-.22,.36, 0,0,2.5).scale.z=.3;
+  for(var i=0;i<9;i++) put(g, ball(.018,6), black, -.4+i*.12,.16+Math.sin(i*2.1)*.035,.4);
 });
 
 /* ---------- lights ---------- */
@@ -1132,18 +1610,17 @@ function buildPosters(){
 }
 Promise.resolve(window.preloadPosterFonts?window.preloadPosterFonts():null)
   .then(function(){ return document.fonts && document.fonts.ready; })
-  .then(function(){ if(window.refreshLightBoxes) window.refreshLightBoxes(); })
+  .then(function(){ if(window.refreshLightBoxes) window.refreshLightBoxes(); drawPanel(); drawBadge(); drawReadout(current+1); })
   .then(buildPosters).catch(buildPosters);
 
 var glowColor={};
 
 /* ---------- channel state ---------- */
 var current=0, targetAngle=0, knobAngle=0, staticT=0, onT=SHOT?1:0;
-var STEP=Math.PI*30/180, FIRST=-150*Math.PI/180;
 
 var elNum=document.getElementById('chNum'), elSlot=document.getElementById('chSlot'),
     elTitle=document.getElementById('chTitle'), elDesc=document.getElementById('chDesc'),
-    elPlay=document.getElementById('chPlay');
+    elPlay=document.getElementById('chPlay'), elHow=document.getElementById('chHow');
 
 function startChannelVideo(ch){
   var V=vids[ch.slug]; if(!V || (SHOT && !SHOTVIDEO)) return;
@@ -1189,6 +1666,7 @@ function setChannel(i, silent){
   elTitle.textContent=ch.title;
   elDesc.textContent=ch.desc;
   elPlay.setAttribute('href',ch.url);
+  elHow.textContent=ch.how;
   var rows=document.querySelectorAll('#listings .row');
   for(var r=0;r<rows.length;r++) rows[r].classList.toggle('on', rows[r].getAttribute('data-ch')===String(i));
   if(!silent) detentClick();
@@ -1205,6 +1683,7 @@ function knobScreenPos(){
 function pointAngle(cx,cy,px,py){ return Math.atan2(px-cx, -(py-cy)); }
 
 canvas.addEventListener('pointerdown', function(e){
+  turned=false;
   var r=canvas.getBoundingClientRect();
   ndc.x=((e.clientX-r.left)/r.width)*2-1; ndc.y=-((e.clientY-r.top)/r.height)*2+1;
   ray.setFromCamera(ndc,camera);
@@ -1229,9 +1708,42 @@ canvas.addEventListener('pointermove', function(e){
   idx=Math.max(0,Math.min(CH.length-1,idx));
   if(idx!==current) setChannel(idx);
 });
+/* the props: hover for a label, click to tune in */
+var tip=document.getElementById('propTip'), hoverSlug=null;
+var tvBlock=new THREE.Mesh(new THREE.BoxGeometry(W+.14,H+.14,D+.3), new THREE.MeshBasicMaterial());
+tvBlock.visible=false; tv.add(tvBlock);
+var PICK=PROPS.concat(tvBlock);
+function propAt(e){
+  var r=canvas.getBoundingClientRect();
+  ndc.x=((e.clientX-r.left)/r.width)*2-1; ndc.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ndc,camera);
+  var hit=ray.intersectObjects(PICK,false).filter(function(h){
+    for(var o=h.object.parent;o;o=o.parent) if(!o.visible) return false; return true; })[0];
+  return hit && hit.object.userData.slug || null;
+}
+function indexOfSlug(s){ for(var i=0;i<CH.length;i++) if(CH[i].slug===s) return i; return -1; }
+canvas.addEventListener('pointermove', function(e){
+  if(dragging || e.pointerType==='touch') return;
+  var s=propAt(e);
+  if(s!==hoverSlug){
+    hoverSlug=s; tip.hidden=!s; canvas.style.cursor=s?'pointer':'';
+    if(s){ var i=indexOfSlug(s); tip.textContent='CH '+('0'+(i+1)).slice(-2)+'  '+CH[i].title; }
+  }
+  if(s){ var r=canvas.getBoundingClientRect(), half=tip.offsetWidth/2+8;
+    tip.style.left=Math.max(half,Math.min(r.width-half,e.clientX-r.left))+'px'; tip.style.top=(e.clientY-r.top-18)+'px'; }
+});
+canvas.addEventListener('pointerleave', function(){ hoverSlug=null; tip.hidden=true; });
+canvas.addEventListener('click', function(e){
+  if(turned){ turned=false; return; }
+  var s=propAt(e); if(s) setChannel(indexOfSlug(s));
+});
+document.getElementById('chPrev').addEventListener('click', function(){ setChannel(current-1); });
+document.getElementById('chNext').addEventListener('click', function(){ setChannel(current+1); });
+
+var turned=false;      // the dial was just used, so swallow the click that follows
 function endDrag(){
   if(!dragging) return;
-  dragging=false;
+  dragging=false; turned=true;
   if(moved<0.06) setChannel(current+1);   // a tap advances one channel
   targetAngle=FIRST+current*STEP;
 }
@@ -1247,9 +1759,21 @@ window.addEventListener('keydown', function(e){
 document.querySelectorAll('#listings .row[data-ch]').forEach(function(row){
   row.addEventListener('click', function(ev){
     if(ev.target.closest('a')) return;
-    setChannel(parseInt(row.getAttribute('data-ch'),10));
-    document.getElementById('stage').scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+    tuneTo(row.getAttribute('data-ch'));
   });
+});
+function tuneTo(i){
+  setChannel(parseInt(i,10));
+  document.getElementById('stage').scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+}
+document.querySelectorAll('[data-tune]').forEach(function(b){
+  b.addEventListener('click', function(){ tuneTo(b.getAttribute('data-tune')); });
+});
+document.getElementById('filter').addEventListener('click', function(ev){
+  var b=ev.target.closest('button'); if(!b) return;
+  var k=b.getAttribute('data-k');
+  this.querySelectorAll('button').forEach(function(o){ o.setAttribute('aria-pressed', String(o===b)); });
+  document.querySelectorAll('#listings .row').forEach(function(r){ r.hidden=!!k && r.getAttribute('data-kind')!==k; });
 });
 
 /* ---------- resize and frame ---------- */
@@ -1258,11 +1782,30 @@ function frame(){
   renderer.setSize(w,h,false);
   camera.aspect=w/h;
   var portrait = w/h < 1.05;
-  camera.position.set(portrait?0.4:0.95, portrait?6.6:6.70, portrait?14.2:12.2);
-  camera.lookAt(0, portrait?7.2:7.30, 0);
-  wallClock.position.x = portrait ? 2.05 : 4.05;
-  wallClock.position.y = portrait ? 9.9  : 9.00;
-  wallClock.scale.setScalar(portrait ? .46 : .48);
+  camera.position.set(portrait?0.4:0.95, portrait?6.6:6.70, portrait?14.2:13.4);
+  camera.lookAt(0, portrait?7.35:7.04, 0);
+  /* hang everything on the wall in whatever the set leaves uncovered at this shape */
+  var cp=camera.position, far=(cp.z-WALL_Z)/cp.z, reach=(cp.z-WALL_Z)/(cp.z-D/2-.15);
+  var halfW=Math.tan(camera.fov*Math.PI/360)*(cp.z-WALL_Z)*camera.aspect;
+  var L=cp.x*(1-far)-halfW, R=cp.x*(1-far)+halfW;
+  var tvL=cp.x+(-W/2-.07-cp.x)*reach, tvR=cp.x+(W/2+.07-cp.x)*reach;
+  var fit=function(room,size,lo,hi){ return Math.max(lo,Math.min(hi,(room-.5)/size)); };
+  prints.visible=trophies.visible=!portrait;
+  if(portrait){
+    var u=halfW/4.6;
+    signs.scale.setScalar(.56*u);   signs.position.set(L+1.25*u,12.35,WALL_Z);
+    shelves.scale.setScalar(.56*u); shelves.position.set(R-1.75*u,12.2,WALL_Z);
+    wallClock.scale.setScalar(.2);  wallClock.position.set((L+R)/2,13.2,WALL_Z+.25);
+    bellHook.scale.setScalar(.62*u); bellHook.position.set((L+R)/2,11.75,WALL_Z);
+  }else{
+    var ls=fit(tvL-L,3.6,.4,1.2), rs=fit(R-tvR,6.7,.42,1.12), lx=(L+tvL)/2, rx=(R+tvR)/2-.12;
+    signs.scale.setScalar(ls);   signs.position.set(lx,7.5,WALL_Z);
+    prints.scale.setScalar(fit(tvL-L,4.3,.4,1.05)); prints.position.set(lx,7.5+3.0*ls+.95,WALL_Z);
+    shelves.scale.setScalar(rs); shelves.position.set(rx,6.6,WALL_Z);
+    wallClock.scale.setScalar(.2+.3*rs); wallClock.position.set(rx-.95*rs,6.6+3.0*rs+1.6,WALL_Z+.25);
+    bellHook.scale.setScalar(1.45*rs); bellHook.position.set(rx+1.75*rs,6.6+3.0*rs+1.45,WALL_Z);
+    trophies.position.set(-.75,11.75,WALL_Z);
+  }
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', frame);
@@ -1325,6 +1868,8 @@ function tick(){
   if(!REDUCED && !SHOT){
     var t=screenUniforms.uTime.value;
     tv.rotation.y=Math.sin(t*.22)*.012;
+    for(var q=0;q<ANIM.length;q++) ANIM[q](t);
+    secondHand.rotation.z=-Math.floor(t)*Math.PI/30;
   }
   renderer.render(scene,camera);
 }
