@@ -19,7 +19,7 @@ code; there are no 3D assets.
 
 ## Cost
 
-The page is about 120 KB, or roughly 36 KB gzipped. Thumbnails are roughly 950 KB total and loops about 750 KB, but
+The page is about 120 KB, or roughly 36 KB gzipped. Thumbnails are roughly 1 MB total and loops about 750 KB, but
 only the channel you are watching is ever fetched, so a first visit pulls one loop.
 
 ## Running it
