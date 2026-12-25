@@ -2,7 +2,7 @@
   "schema_version": 1,
   "studio": "Hit Factory Games",
   "domain": "hitfactory.games",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Single source of truth for what exists in this folder and how done it is. Every game gets exactly one entry, flat list, regardless of which folder it lives in. Update in the same session as any real change. See CLAUDE.md for the rules.",
   "taxonomy": {
     "status": {
@@ -529,6 +529,21 @@
       "complexity": 5,
       "last_touched": "2026-09-02",
       "notes": "Live site is now the vanilla-JS build in web-js/, published to docs/. Loads in ~2s on ~440KB (story graph plus one background) instead of the pygbag build's ~32MB and 60-90s, streams assets per scene, and works on mobile. story.json is generated from game/world/world.py by tools/extract_story.py, so the story is still edited in one place and the desktop pygame build is unchanged. The pygbag build had been hanging forever on load (its vtx terminal computes a negative font size when body height is 0, starving the async loop); that is fixed at 15f88f9 and kept in history as a rollback. Known gaps: no combat (2 trigger_combat choices are cosmetic), and 8 orphaned locations that are orphans in world.py too. MISSING_ASSETS.md is the remaining punch list."
+    },
+    {
+      "slug": "sim-life",
+      "title": "Sim Life",
+      "path": "hitfactory.games/games/sim-life",
+      "kind": "sim",
+      "description": "A looking back in time game. Get born, go to school, learn to drive and get a job, across 21 levels. It asks how old you are, and Real Life locks anything past your own age. Free Play opens everything.",
+      "stack": "Three.js, ES modules, no build step",
+      "status": "iterated",
+      "live_url": "https://hitfactory.games/games/sim-life/",
+      "repo": null,
+      "value": 4,
+      "complexity": 5,
+      "last_touched": "2026-12-25",
+      "notes": "Channel 02. Lives in games/sim-life. Sports and Travel are next on the idea list. Not yet played on a real phone or iPad."
     },
     {
       "slug": "sniffle-eepagus",
