@@ -456,6 +456,21 @@
       "notes": "Game Album slate track 12. GDD only."
     },
     {
+      "slug": "mr-whiskers",
+      "title": "Mr Whiskers Brush Prairie Adventure",
+      "path": "mr-whiskers",
+      "kind": "shooter",
+      "description": "A tiny magician cat crosses a giant backyard to find the portal to hyperspace. 3/4 view with pre-rendered 3D art, an air gun that pushes rather than hurts, and a little fly that shows the way. Two levels, the yard and the Water Feature, and three bosses.",
+      "stack": "Phaser 3 + TypeScript + Vite, sprites pre-rendered from 3D models",
+      "status": "draft",
+      "live_url": "https://hitfactory.games/games/mr-whiskers/",
+      "repo": null,
+      "value": 4,
+      "complexity": 5,
+      "last_touched": "2026-12-24",
+      "notes": "Channel 01. Public test build, still being iterated, so not marked shipped. The built game lives in games/mr-whiskers."
+    },
+    {
       "slug": "murmuration",
       "title": "Murmuration",
       "path": "Foundry/games/murmuration",
