@@ -10,6 +10,8 @@ The room, the set, the wall clock and the gel light boxes are all modelled and d
 code; there are no 3D assets.
 
 - `index.html` - the whole site
+- The props: every object in the room belongs to a game, and clicking it tunes the set to that
+  channel. A new channel needs a `prop(slug, ...)` in the scene and a line under "In the room".
 - `assets/thumbs/*.jpg` - one still per game, used as the promo plate and video poster
 - `assets/loops/*.mp4` - four second gameplay loops, 512x384, lazy loaded one at a time
 - `games.json` - the studio catalogue this page renders from
@@ -17,7 +19,7 @@ code; there are no 3D assets.
 
 ## Cost
 
-The page is about 67 KB. Thumbnails are roughly 210 KB total and loops about 380 KB, but
+The page is about 120 KB, or roughly 36 KB gzipped. Thumbnails are roughly 950 KB total and loops about 750 KB, but
 only the channel you are watching is ever fetched, so a first visit pulls one loop.
 
 ## Running it

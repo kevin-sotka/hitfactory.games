@@ -2,7 +2,7 @@
   "schema_version": 1,
   "studio": "Hit Factory Games",
   "domain": "hitfactory.games",
-  "updated": "2026-10-16",
+  "updated": "2026-12-24",
   "note": "Single source of truth for what exists in this folder and how done it is. Every game gets exactly one entry, flat list, regardless of which folder it lives in. Update in the same session as any real change. See CLAUDE.md for the rules.",
   "taxonomy": {
     "status": {
@@ -429,16 +429,16 @@
       "slug": "monotone-motif",
       "title": "Motif of the Cadence Collective",
       "path": "motif-of-the-cadence-collective",
-      "kind": "rhythm",
-      "description": "Narrative rhythm adventure in a neon-futurist world where music is magic. A band of misfits fights the Monotone regime through Guitar Hero style combat, music theory puzzles, and staged performances.",
-      "stack": "Godot 4.4.1, targeting web",
-      "status": "draft",
+      "kind": "rpg",
+      "description": "Pixel art action RPG in the Cadence Isles, where music is magic. A four-piece band sails island to island to wake places the Unison Choir has sung into silent glass. Real-time combat where every move hits harder on the beat, and each island has its own key, tempo, boss and musical rule.",
+      "stack": "Phaser 3 + TypeScript + Vite, web (iPad and gamepad first)",
+      "status": "iterated",
       "live_url": null,
-      "repo": null,
+      "repo": "https://github.com/kevin-sotka/motif-of-the-cadence-collective",
       "value": 4,
       "complexity": 5,
-      "last_touched": "2026-08-27",
-      "notes": "The most ambitious non-giga project here and the only Godot one. Touched recently. Scope is a full narrative game, so it needs either a real cut-down or a giga-foundry style commitment."
+      "last_touched": "2026-12-24",
+      "notes": "Channel 01. The first island, Fernmouth, is playable at https://kevin-sotka.github.io/motif-of-the-cadence-collective/ (public test build, still being iterated, so not marked shipped)."
     },
     {
       "slug": "mood-bindigo",
@@ -454,6 +454,21 @@
       "complexity": 2,
       "last_touched": "2026-07-08",
       "notes": "Game Album slate track 12. GDD only."
+    },
+    {
+      "slug": "mr-whiskers",
+      "title": "Mr Whiskers Brush Prairie Adventure",
+      "path": "mr-whiskers",
+      "kind": "shooter",
+      "description": "A tiny magician cat crosses a giant backyard to find the portal to hyperspace. 3/4 view with pre-rendered 3D art, an air gun that pushes rather than hurts, and a little fly that shows the way. Two levels, the yard and the Water Feature, and three bosses.",
+      "stack": "Phaser 3 + TypeScript + Vite, sprites pre-rendered from 3D models",
+      "status": "draft",
+      "live_url": "https://hitfactory.games/games/mr-whiskers/",
+      "repo": null,
+      "value": 4,
+      "complexity": 5,
+      "last_touched": "2026-12-24",
+      "notes": "Channel 01. Public test build, still being iterated, so not marked shipped. The built game lives in games/mr-whiskers."
     },
     {
       "slug": "murmuration",

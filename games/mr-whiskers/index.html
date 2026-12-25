@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mr Whiskers" />
+    <meta name="theme-color" content="#14210f" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>Mr Whiskers Brush Prairie Adventure</title>
+    <style>html,body{overscroll-behavior:none;background:#14210f;height:100%;margin:0;overflow:hidden}body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#game{box-sizing:border-box;width:100vw;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#rotate{z-index:10;color:#fff;text-align:center;background:#14210f;justify-content:center;align-items:center;padding:2em;font:16px/1.5 monospace;display:none;position:fixed;inset:0}@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}</style>
+    <script type="module" crossorigin src="./assets/index-r3QibstO.js"></script>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">Turn your device sideways to play.</div>
+    <script>
+      // Stop Safari's pinch zoom and double-tap zoom from fighting the touch controls.
+      for (const ev of ['gesturestart', 'gesturechange', 'dblclick']) {
+        document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+      }
+    </script>
+  </body>
+</html>
