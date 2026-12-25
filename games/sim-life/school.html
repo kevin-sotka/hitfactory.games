@@ -25,10 +25,13 @@
 <div id="flash"></div>
 <div id="menu" class="panel">
   <div><h1 id="schoolName">School</h1><p id="status">Ringing the bell...</p></div>
+  <button class="big" id="start" hidden></button>
+  <p id="modeName"></p>
   <div id="grades"></div>
   <div class="row"><button id="rule"></button><a class="home" href="./">Home</a></div>
 </div>
 <div id="done" class="panel" hidden><div id="card"><h2 id="doneTitle"></h2><p id="doneText"></p><button class="big" id="next">Next grade</button></div></div>
+<script type="module" src="js/stone.js"></script>
 <script>
   // If a file goes missing on the way, try again a few times before giving up.
   function lost() {

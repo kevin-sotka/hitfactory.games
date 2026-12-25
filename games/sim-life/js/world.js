@@ -41,6 +41,61 @@ function sign(text, bg, w = 9, h = 2.2) {
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map }));
 }
 
+const coneGeo = new THREE.LatheGeometry([[0, 0.65], [0.09, 0.65], [0.36, -0.52], [0.6, -0.55], [0.6, -0.65], [0, -0.65]].map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 20);
+function putCones(scene, spots) {
+  return spots.map(([x, z]) => {
+    const mesh = new THREE.Mesh(coneGeo, mat('#ff6b2c|gloss'));
+    mesh.position.set(x, 0.65, z); mesh.castShadow = true;
+    scene.add(mesh);
+    return { mesh, x, z, v: null };
+  });
+}
+
+// Learning to drive: a circular track in a field, marked with orange cones.
+export const LAP = { r: 34, half: 8, gates: 8 };      // r: the middle of the track, half: how far it is from there to the cones
+export function buildPractice(scene) {
+  const circles = [], o = new THREE.Object3D();
+  const disc = (geo, color, y) => { const m = new THREE.Mesh(geo, mat(color)); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); return m; };
+  const { r, half } = LAP;
+  disc(new THREE.PlaneGeometry(700, 700), '#79c25a', 0);
+  disc(new THREE.RingGeometry(r - half - 1.2, r + half + 1.2, 96), '#555c66', 0.04);
+  for (const e of [r - half + 0.9, r + half - 0.9]) disc(new THREE.RingGeometry(e - 0.12, e + 0.12, 96), '#ffffff', 0.07);
+  for (let i = 0; i < 24; i++) {                      // dashes down the middle
+    const a = i / 24 * Math.PI * 2, d = disc(new THREE.PlaneGeometry(0.35, 3), '#ffe27a', 0.07);
+    d.position.x = Math.sin(a) * r; d.position.z = Math.cos(a) * r; d.rotation.z = a + Math.PI / 2;
+  }
+  for (let i = 0; i < 14; i++) for (const k of [0, 1]) if ((i + k) % 2) {      // the checkered line
+    const d = disc(new THREE.PlaneGeometry(1.05, 1.05), '#ffffff', 0.09); d.position.x = -r - 6.8 + i * 1.05; d.position.z = k * 1.05;
+  }
+  const spots = [];
+  for (const [e, n] of [[r - half, 30], [r + half, 48]]) for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; spots.push([Math.sin(a) * e, Math.cos(a) * e]); }
+  const cones = putCones(scene, spots);
+
+  const gate = new THREE.Group(); gate.position.set(-r, 0, 0.5); scene.add(gate);
+  for (const s of [-1, 1]) {
+    const p = new THREE.Mesh(unit, boxMat('#8d97a3')); p.scale.set(0.6, 8, 0.6); p.position.set(s * (half + 1.8), 4, 0); p.castShadow = true; gate.add(p);
+    circles.push({ x: -r + s * (half + 1.8), z: 0.5, r: 0.5 });
+  }
+  for (const s of [-1, 1]) { const b = sign('DRIVING SCHOOL', '#24508f', 16, 2.8); b.position.set(0, 7.4, s * 0.35); b.rotation.y = s < 0 ? Math.PI : 0; gate.add(b); }
+
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const trees = Array.from({ length: 90 }, (_, i) => { const a = i * 2.39996, d = 58 + rnd() * 55; return [Math.sin(a) * d, Math.cos(a) * d]; });
+  const trunks = new THREE.InstancedMesh(trunkShape(), mat('#80583a'), trees.length), leaves = new THREE.InstancedMesh(leafShape(), mat('#ffffff|leaf'), trees.length);
+  trees.forEach(([x, z], i) => {
+    const s = 0.8 + rnd() * 0.6;
+    o.rotation.y = i * 2.1; o.scale.set(1.3 * s, 3.6 * s, 1.3 * s); o.position.set(x, 1.8 * s, z); o.updateMatrix(); trunks.setMatrixAt(i, o.matrix);
+    o.scale.setScalar(1.35 * s); o.position.y = 4.9 * s; o.updateMatrix(); leaves.setMatrixAt(i, o.matrix);
+    leaves.setColorAt(i, new THREE.Color().setHSL(0.26 + rnd() * 0.08, 0.5, 0.36 + rnd() * 0.12));
+    circles.push({ x, z, r: 0.7 });
+  });
+  for (const m of [trunks, leaves]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
+  for (const [from, to, n] of [[0, r - half - 2, 420], [r + half + 2, r + half + 26, 1100]]) {
+    meadow(scene, Array.from({ length: n }, (_, i) => { const a = i * 2.39996, d = Math.sqrt(from * from + rnd() * (to * to - from * from)); return [Math.sin(a) * d, 0, Math.cos(a) * d]; }), 0.16);
+  }
+  return { boxes: [], circles, cones, stars: [] };
+}
+
 export function buildWorld(scene) {
   const boxes = [];    // solid things: {x, z, hw, hd}
   const circles = [];  // solid round things: {x, z, r}
@@ -196,14 +251,7 @@ export function buildWorld(scene) {
   }
 
   // Cones fly when you hit them.
-  const cones = [];
-  const coneGeo = new THREE.LatheGeometry([[0, 0.65], [0.09, 0.65], [0.36, -0.52], [0.6, -0.55], [0.6, -0.65], [0, -0.65]].map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 20);
-  for (const [x, z] of [[0, 46], [0, 52], [0, 58], [44, 0], [50, 0], [56, 0], [-50, 80], [-44, 80], [-38, 80], [-80, -46], [-80, -40], [-80, -34], [0, 104], [104, 0], [0, -104], [-104, 0]]) {
-    const mesh = new THREE.Mesh(coneGeo, mat('#ff6b2c|gloss'));
-    mesh.position.set(x, 0.65, z); mesh.castShadow = true;
-    scene.add(mesh);
-    cones.push({ mesh, x, z, v: null });
-  }
+  const cones = putCones(scene, [[0, 46], [0, 52], [0, 58], [44, 0], [50, 0], [56, 0], [-50, 80], [-44, 80], [-38, 80], [-80, -46], [-80, -40], [-80, -34], [0, 104], [104, 0], [0, -104], [-104, 0]]);
 
   const starShape = new THREE.Shape();
   for (let i = 0; i < 10; i++) {

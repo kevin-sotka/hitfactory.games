@@ -84,7 +84,7 @@ export class Level {
   begin(name, { indoor = false, hint = name } = {}) {
     this.section = { from: this.z, name, indoor, hint };
     const s = this.section;
-    this.zone(this.z - 1, this.z + 5, (on) => { if (on) this.events.section(s); });
+    this.zone(this.z - 1, this.z + 5, (on) => { if (on) { this.at = name; this.events.section(s); } });
   }
   // Every section ends at a school bell.
   bell(last = false) {
@@ -101,7 +101,7 @@ export class Level {
     this.scenery(from, this.z + (last ? 90 : 0), indoor, n);
     return pad;
   }
-  // more: { last, after: only counts once this many bells have rung, onRing }
+  // more: { last, ok: () => true once it may ring, after: only counts once this many bells have rung, onRing }
   addBell(pad, name, swing, more = {}) { const b = { pad, name, rung: false, swing, ringing: 0, last: false, route: this.route.length, ...more }; this.bells.push(b); return b; }
   // A heart halfway through a section, so nobody has to do the whole thing again.
   halfway(gap) { const { name } = this.section; this.nextGap = gap; const pad = this.heartPad(false); this.bells.at(-1).name = `${name}, halfway`; return pad; }
@@ -164,7 +164,7 @@ export class Level {
     for (const z of this.zones) { const now = p.z >= z.from && p.z < z.to; if (now !== z.in) { z.in = now; z.fn(now); } }
     this.bells.forEach((b, i) => {
       b.ringing = Math.max(0, b.ringing - dt); b.swing.rotation.z = Math.sin(this.t * 22) * b.ringing * 0.7;
-      if (b.rung || p.stand !== b.pad || (b.after && !this.bells[b.after - 1].rung)) return;
+      if (b.rung || p.stand !== b.pad || (b.ok && !b.ok()) || (b.after && !this.bells[b.after - 1].rung)) return;
       b.rung = true; b.ringing = 1.2; this.splats = 0;
       b.onRing?.(p);
       if (b.last) this.done = true;

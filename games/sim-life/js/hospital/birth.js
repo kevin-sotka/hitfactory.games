@@ -98,6 +98,8 @@ function push(L) {
   L.updates.push((dt, p) => {
     if (hold && p && p.z > half.z + 2.2) hold = false;
     if (on && p && !L.dead && !hold) { z += (4.05 + Math.max(0, p.z - z - 11) * 0.5) * dt; if (z > p.z - 1.6 && p.z < end) L.fail('Too slow! Push harder!'); }
+    const close = on && p && p.z < end + 1 ? Math.max(0, Math.min(1, (11 - (p.z - z)) / 6)) : 0;      // the camera swings up and round as the wave gets near, so you can still see the baby
+    L.swing = (L.swing ?? 0) + (close - (L.swing ?? 0)) * Math.min(1, 3 * dt);
     wave.position.z = Math.min(z, end + 1); wave.rotation.z = L.t * 1.4; const k = 1 + Math.sin(L.t * 9) * 0.04; wave.scale.set(k, k, 1);
   });
   L.heartPad(true);

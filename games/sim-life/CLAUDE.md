@@ -3,7 +3,7 @@
 A game about living a whole life: being born, growing up, going to school, getting a job,
 driving, and whatever else the designer dreams up.
 
-**Status:** draft. Being Born, School and Driving are playable. The other life stages are still ideas.
+**Status:** draft. Being Born, School, Driving and Job are playable. Sports and Travel are next. The other life stages are still ideas.
 
 ## Who is in charge
 
@@ -45,24 +45,50 @@ His list, in the order of a life. Add new ideas here as he says them, in his own
     teacher or principal, recess, catching the bus to and from home, having mom and dad pick up
     from pre school, PE, music, library, art, finding your classroom in a two story school.
     school bells mark the checkpoints."
-- Getting a job
+  - An oof now goes back to the last bell, because Kevin said the bells weren't saving. The rule above is
+    still there as a button under the grades.
+- Getting a job (built)
+  - "you can be a nurse, mechanic, writer, ai enablement specialist, or "just a regular dad or single man""
+  - "one idea was crossy road where kids follow their adult and if you don't cross fast enough a trailing
+    crawling baby gets flattened by a car. dad waving after he crosses "cmon junior!!" "AWWW No!""
+- Sports (not built yet)
+  - "You can play soccer or basketball or baseball."
+- Travel (not built yet)
+  - "you can go on a plane or a train. this is just fun and there are sights to see. 7 wonders. major US
+    cities."
+- "play any chapter, any time. maybe that's free mode and then there's "real life" mode." (built)
+- "this can be a looking back in time game. everytime you play you start with a screen asking how old you
+  are in real life. older levels are locked because "you can't look into the future." at least that's how
+  it works in real life mode. free mode allows any age to play any level." (built. This replaced the old
+  no-skipping rule. The age is kept in the tab only: never store it longer or send it anywhere.)
 - For every stage: "a little more textured, a little more gorgeous" (built, keep it up)
 - Driving (his pick for the first stage)
   - "others cars, traffic, and a highway where the vehicles are moving faster, and crash physics" (built)
   - "Dent the cars" (built)
   - "if you crash really hard or a bunch of times your car can catch fire or just break its drive
     shaft" (built)
+  - "learning to drive, you have to go around a circular track 3 times, marked by orange cones" (built)
 
 ## Tech
 
 - three.js 0.170.0 from the jsDelivr CDN, through the import map in `index.html`.
-- `index.html` is the menu. `hospital.html`, `school.html` and `driving.html` are the stages.
-  `style.css` is shared by all, `stage.css` by hospital and school.
+- `index.html` is the menu. `hospital.html`, `school.html`, `driving.html` and `job.html` are the
+  stages. `style.css` is shared by all, `stage.css` by all but driving.
 - **The look is in `js/look.js`:** textures made in code, light, sky and shadows, for every stage.
   Name a surface with its color, like `'#c96b4f|brick'`. The kinds are listed in that file. New
   things should use it, not a bare three.js material. No image files and no credits needed.
-- `js/school/game.js` runs any stage made of levels (`runStage`). School and hospital both use it, so
-  a change there needs both tested.
+- **The menus are stone** (Kevin's call: "rock-like, sharp, like life itself. blocky letters. cracks and
+  imperfections. scary skies with some promise for sun"). No round corners or bubbly shapes. `js/stone.js`
+  makes the rock, cracks, broken edges and stormy sky in code, and turns every button on a page into a
+  slab by itself. The colors are `--stone` (face) and `--side` (edge) in `style.css`: gold is the next thing
+  to do, mossy green is finished, dark is locked. The letters are our own font, `assets/fonts/bedrock.woff2`,
+  drawn in `tools/font.py`. Keep small text and questions in the plain font so a kid can read them.
+- **`js/life.js` is the list of every level**, plus Free Play and Real Life: what's open, what's finished
+  and what comes next. A new stage or level goes in `STAGES` there, or the home page won't show it.
+- `js/school/seethrough.js` turns anything that blocks the view of the player to glass. If a sign is
+  painted on something, `attach` it so they fade together.
+- `js/school/game.js` runs any stage made of levels (`runStage`). School, hospital and job all use it, so
+  a change there needs all three tested.
 - Hospital is in `js/hospital/`: `birth.js` (the escape), `heist.js` (the milk), `scenes.js` (bottle and
   burp, buckle up, solid foods), `main.js` (the list of chapters). The drive home is
   `driving.html?home`, in `js/main.js`.
@@ -74,13 +100,19 @@ His list, in the order of a life. Add new ideas here as he says them, in his own
   true. It knows the answers, so also look at the screen to check that questions show.
 - For the hospital use `simLife.hospital` with 0, 1, 2, 3 and 5. Chapter 4 is the drive home, which the
   robot can't play.
-- `school.html?all` and `hospital.html?all` open every level for testing.
+- Job is in `js/jobs/`: `crossing.js` (regular dad and single man), `nurse.js`, `mechanic.js`, `writer.js`,
+  `robot.js` (the AI job), `main.js` (songs and clothes). The robot plays all six: `simLife.job`, 0 to 5.
+  `pick: true` on a stage opens every level at once, and one finished level is enough in Real Life.
+- `school.html?all`, `hospital.html?all` and `job.html?all` open every level for testing.
 - Driving: `js/world.js` is the town and highway, `js/track.js` the lanes, `js/traffic.js` the other cars,
   `js/physics.js` crashes, `js/dents.js` dents, `js/bits.js` smoke and flying pieces, `js/main.js` the player and
   menus, `js/sound.js` live-made sound plus the recordings in `assets/sounds/` (ElevenLabs effects and
-  voices, cut from takes in the ElevenLabs flow "Sim Life sounds"; `song.mp3` is "it's that time again"
-  by The Deluxxe, an original from Kevin's songs folder). Every recording needs a live-made stand-in.
+  voices, cut from takes in the ElevenLabs flow "Sim Life sounds") and the songs in `assets/music/`
+  (see README; `music()` plays them, and every new level needs its own song). Every recording needs a live-made stand-in. `PACKS` in
+  `js/sound.js` says which recordings each stage loads.
   Only use The Deluxxe's originals, never the covers: this repo is public.
+- `driving.html?learn` is Learning to drive: `buildPractice` in `js/world.js` is the track, and the "learning to
+  drive" part of `js/main.js` counts laps with eight invisible gates.
 - Traffic lanes never cross each other on purpose. If you add one that does, cars need a way
   to take turns.
 - In the browser console, `simLife.update(1/60)` steps the game by hand for testing.

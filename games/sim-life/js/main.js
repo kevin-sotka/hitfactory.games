@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { buildWorld, groundHeight, EDGE, START } from './world.js';
+import { buildWorld, buildPractice, LAP, groundHeight as townHeight, EDGE as TOWN_EDGE, START } from './world.js';
 import { makeLook } from './look.js';
 import * as sound from './sound.js';
-import { onHighway } from './track.js';
+import * as life from './life.js';
+import { onHighway as inHighway } from './track.js';
 import { makeTraffic } from './traffic.js';
 import { makeBits } from './bits.js';
 import { GRAVITY, contact } from './physics.js';
@@ -19,6 +20,11 @@ const CARS = [
 const CAR_R = 1.5;
 // driving.html?home: the baby is at the wheel, and Mom and Dad want to get home in one piece.
 const HOME = new URLSearchParams(location.search).has('home');
+// driving.html?learn: three laps of a circular track marked with cones, with Dad in the passenger seat.
+const LEARN = !HOME && new URLSearchParams(location.search).has('learn');
+const groundHeight = LEARN ? () => 0 : townHeight, onHighway = LEARN ? () => false : inHighway, EDGE = LEARN ? 100 : TOWN_EDGE;
+const [STAGE, CHAPTER] = HOME ? ['Hospital', 4] : ['Driving', LEARN ? 0 : 1];
+if (!life.canPlay(STAGE, CHAPTER)) location.replace('./');      // Real Life: that's the future!
 const FAST = 1.55;                  // how much faster you can go on the highway
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,10 +37,11 @@ const light = makeLook(scene, renderer, { box: 45, far: 170 });
 light.set('town');
 const camera = new THREE.PerspectiveCamera(60, 1, 0.5, 600);
 
-const world = buildWorld(scene);
+const world = (LEARN ? buildPractice : buildWorld)(scene);
 const bits = makeBits(scene);
 let traffic;
 if (HOME) Object.assign(START, { x: -3.5, z: 12, h: 0 });
+if (LEARN) Object.assign(START, { x: -Math.cos(0.95) * LAP.r, z: -Math.sin(0.95) * LAP.r, h: -0.95 });      // a little before the line, so the banner is in view
 
 // ---- models ----
 const loader = new GLTFLoader();
@@ -66,6 +73,7 @@ const CALM = { kx: 0, kz: 0, w: 0, flip: 0, flipV: 0 };
 const HUGE = 45;         // a hit this hard might break the car right away (highway head-on)
 const WORN_OUT = 150;    // hits add up to this and it definitely breaks
 let wear = 0, fire = false, snapped = false, hurtWait = 0, fireTick = 0;
+let skid = 0;            // time until the brakes can squeal again
 let pile = 0, pileFor = 0, wasFast = false;
 let mode = 'loading';   // loading, garage, drive, win
 let picked = 0;
@@ -93,9 +101,11 @@ let sayHold = 0;                     // big news stays up, small talk waits
 function say(text, secs = 1.5) {
   if (time < sayHold && secs < 3) return;
   sayHold = secs >= 3 ? time + secs - 0.5 : 0;
+  if (HOME || LEARN) talk(text);
   $('say').textContent = text; $('say').style.opacity = 1; sayFor = secs; }
 function showCount() {
   if (HOME) { $('count').textContent = '❤️'.repeat(Math.max(0, trip.hearts)) + '🖤'.repeat(HEARTS - Math.max(0, trip.hearts)); return; }
+  if (LEARN) { $('count').textContent = `Lap ${Math.min(LAPS, lesson.lap + 1)} / ${LAPS}`; return; }
   $('count').textContent = `\u2605 ${world.stars.filter((s) => s.got).length} / ${world.stars.length}`;
 }
 function pick(i) {
@@ -115,6 +125,7 @@ let shaftV = null;
 function paintCar(shade) { rigs[picked]?.traverse((c) => { if (c.isMesh) c.material.color.setScalar(shade); }); }
 function hurt(hit) {
   if (HOME) return scare(hit);
+  if (LEARN) return false;                 // nobody's car breaks down at driving school
   if (hurtWait > 0) return false;          // one crash counts once, even if the cars scrape along
   hurtWait = 0.5; wear += hit;
   if (!(wear > WORN_OUT || (hit > HUGE && Math.random() < 0.35)) || (fire && snapped)) return false;
@@ -146,6 +157,13 @@ const STOPS = [
   { x: -10.2, z: -62, say: 'Mom: Home is the pink house. EASY now!', got: '' },
 ];
 const trip = { hearts: HEARTS, stop: 0, wait: 0, chat: 6, over: 0 };
+// Who says it out loud, and which recording it is.
+const VOICES = { 'We need diapers': ['mom', 1], 'Home is': ['mom', 2], AAAAH: ['mom', 3], 'Watch the': ['mom', 4], 'Who gave': ['mom', 5], 'Is this': ['mom', 6], 'I heard': ['mom', 7], 'That is IT': ['mom', 8],
+  'Nice. Now': ['papa', 1], 'That is NOT': ['papa', 2], Brake: ['papa', 3], 'My coffee': ['papa', 4], Honestly: ['papa', 5], 'Better than': ['papa', 6], 'Use your': ['papa', 7] };
+function talk(text) {
+  if (text.startsWith('Baby:')) { sound.babble(); return; }
+  const line = Object.keys(VOICES).find((k) => text.includes(`: ${k}`)); if (line) sound.voice(...VOICES[line]);
+}
 const YELPS = ['Mom: AAAAH!', 'Dad: Brake! BRAKE!', 'Mom: Watch the road!', 'Dad: My coffee!', 'Mom: Who gave you the keys?!'];
 const CHAT = ['Dad: Honestly, great steering.', 'Mom: Is this legal?', 'Baby: Goo goo VROOM!', 'Dad: Better than your mother drives.', 'Mom: I heard that.', 'Baby: Bababa BEEP!', 'Dad: Use your blinker, sweetie.'];
 const beacon = new THREE.Group(); beacon.visible = false; scene.add(beacon);
@@ -156,7 +174,7 @@ const beacon = new THREE.Group(); beacon.visible = false; scene.add(beacon);
 }
 function scare(hit) {              // a real bump costs a heart
   if (trip.wait > 0 || hit < 9 || trip.over) return false;
-  trip.wait = 1.6; trip.hearts--; showCount(); sound.cry(); sayHold = 0;
+  trip.wait = 1.6; trip.hearts--; showCount(); if (Math.random() < 0.4) sound.cry(); sayHold = 0;
   if (trip.hearts <= 0) { trip.over = 2.6; say('Mom: That is IT. Everybody back to the hospital!', 3); } else say(YELPS[Math.floor(Math.random() * YELPS.length)], 1.8);
   return true;
 }
@@ -174,6 +192,38 @@ function stepTrip(dt) {
     sayHold = 0; say(s.got, 3.2); trip.chat = 3.4; trip.tell = STOPS[trip.stop].say;
   }
   if ((trip.chat -= dt) <= 0) { trip.chat = 8 + Math.random() * 4; if (trip.tell) { sayHold = 0; say(trip.tell, 3.6); trip.tell = ''; } else say(CHAT[Math.floor(Math.random() * CHAT.length)], 2.4); }
+}
+// ---- learning to drive ----
+// The track has eight invisible gates. Pass them in order, on the track, and every eighth one is a lap. No shortcuts!
+const LAPS = 3, FULL = Math.PI * 2;
+const lesson = { gate: 1, lap: 0, cones: 0, time: 0, wrong: 0, chat: 0, bonk: 0 };
+const gateAt = (n) => { const a = -Math.PI / 2 + (n / LAP.gates) * FULL; return { x: Math.sin(a) * LAP.r, z: Math.cos(a) * LAP.r }; };
+const TIPS = ['Dad: Honestly, great steering.', 'Dad: Use your blinker, sweetie.', 'Dad: Better than your mother drives.'];
+function startLesson() {
+  Object.assign(lesson, { gate: 1, lap: 0, cones: 0, time: 0, wrong: 0, chat: 9, bonk: 0 }); showCount(); sayHold = 0;
+  say(touchy ? 'Follow the cones! 3 laps!' : 'Arrow keys to drive. 3 laps!', 3.5);
+}
+function stepLesson(dt) {
+  lesson.time += dt; lesson.bonk -= dt;
+  const r = Math.hypot(car.x, car.z), on = Math.abs(r - LAP.r) < LAP.half + 1.5;
+  const turn = ((Math.atan2(car.x, car.z) + Math.PI / 2 - (lesson.gate / LAP.gates) * FULL) % FULL + FULL * 1.5) % FULL - Math.PI;      // how far past the next gate, in radians
+  if (on && turn >= 0 && turn < FULL / LAP.gates) {
+    lesson.gate++;
+    if ((lesson.gate - 1) % LAP.gates === 0) {
+      lesson.lap++; showCount(); sound.star(lesson.lap * 3);
+      if (lesson.lap >= LAPS) { win(); return; }
+      sayHold = 0; say(lesson.lap === LAPS - 1 ? 'LAST LAP! Full speed!' : 'Lap 2! A little faster!', 3); lesson.chat = 5;
+    }
+  }
+  const along = (Math.sin(car.h) * car.z - Math.cos(car.h) * car.x) / (r || 1) * Math.sign(car.speed);      // 1: the right way round, -1: backwards
+  lesson.wrong = Math.abs(car.speed) > 3 && (!on || along < -0.4) ? lesson.wrong + dt : 0;
+  if (lesson.wrong > 1.2) { say(on ? 'Turn around! Other way!' : 'Back to the cones! Follow the arrow!', 1.2); lesson.wrong = 0.4; }
+  if ((lesson.chat -= dt) <= 0) { lesson.chat = 9 + Math.random() * 4; say(TIPS[Math.floor(Math.random() * TIPS.length)], 2.4); }
+}
+function bonkCone() {
+  lesson.cones++;
+  if (lesson.bonk > 0) return;
+  lesson.bonk = 3.5; say(Math.random() < 0.5 ? 'Dad: My coffee!' : 'Dad: Brake! BRAKE!', 1.6);
 }
 let riders = [];
 function seatFamily(rig) {         // everyone sticks out of the sunroof
@@ -196,24 +246,28 @@ function moveFamily() {
 function toGarage() {
   for (const k in keys) keys[k] = false;
   Object.assign(car, { x: START.x, y: 0, z: START.z, h: START.h, speed: 0, vy: 0, air: false, pitch: 0, roll: 0, ...CALM });
-  if (repair()) { sayHold = 0; say('Good as new!', 1.8); }   // the garage fixes everything
+  if (repair()) { sound.wrench(); sayHold = 0; say('Good as new!', 1.8); }   // the garage fixes everything
   mode = 'garage'; wasFast = false;
   traffic?.clearNear(START.x, START.z, 9);
   $('garage').hidden = false; $('win').hidden = true; $('hud').hidden = true; $('touch').hidden = true; arrow.visible = false;
-  sound.engineSound(0, false);
+  sound.engineSound(0, false); sound.loop('fire', 0);
 }
 const touchy = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+const radio = () => sound.music(mode === 'drive' || mode === 'win' ? HOME ? 'drivehome' : LEARN ? 'learning' : 'driving' : null, { vol: 0.6 });      // the car radio
+let loaded = false;
 function drive() {
   if (mode !== 'garage') return;
-  sound.startSound();
+  sound.startSound(); const early = !loaded; loaded = true;
+  sound.useRecordings('driving', ...(HOME || LEARN ? ['home'] : [])).then(() => { if (early && HOME && trip.stop === 0 && mode === 'drive') talk(STOPS[0].say); });      // the first time, Mom waits for her recording
   if (won) {                      // a fresh set of stars for the next go
     won = false;
     world.stars.forEach((s) => { s.got = false; s.mesh.visible = true; });
   }
-  mode = 'drive';
+  mode = 'drive'; radio();
   camera.position.set(car.x, 6, car.z - 12);
   $('garage').hidden = true; $('hud').hidden = false; $('touch').hidden = !touchy;
   if (HOME) { startTrip(); return document.activeElement?.blur(); }
+  if (LEARN) { startLesson(); return document.activeElement?.blur(); }
   showCount();
   say(touchy ? 'Find all the stars!' : 'Arrow keys to drive. Space to honk!', 3.5);
   document.activeElement?.blur();
@@ -224,6 +278,18 @@ function honk() {
   if (cat && Math.hypot(car.x - cat.position.x, car.z - cat.position.z) < 25 && catY === 0) catV = 9;
 }
 
+// Drag to look around. Drive off and it swings back behind you.
+const peek = { yaw: 0, up: 0, drag: null };
+{
+  const c = renderer.domElement; c.style.touchAction = 'none';
+  c.addEventListener('pointerdown', (e) => { if (!peek.drag && mode === 'drive') { peek.drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); } });
+  c.addEventListener('pointermove', (e) => {
+    const d = peek.drag; if (d?.id !== e.pointerId) return;
+    peek.yaw = Math.max(-3, Math.min(3, peek.yaw - (e.clientX - d.x) * 0.006)); peek.up = Math.max(-3.5, Math.min(9, peek.up + (e.clientY - d.y) * 0.03));
+    d.x = e.clientX; d.y = e.clientY;
+  });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) c.addEventListener(n, (e) => { if (peek.drag?.id === e.pointerId) peek.drag = null; });
+}
 // ---- controls ----
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'go', KeyW: 'go', ArrowDown: 'back', KeyS: 'back' };
 addEventListener('keydown', (e) => {
@@ -276,7 +342,8 @@ function knockCones(who, vx, vz) {
   for (const k of world.cones) {
     if (k.v || Math.hypot(who.x - k.x, who.z - k.z) > 1.9 || who.y > 1) continue;
     k.v = { x: vx * 0.9 + (Math.random() - 0.5) * 6, y: 4 + Math.hypot(vx, vz) * 0.35, z: vz * 0.9 + (Math.random() - 0.5) * 6, t: 0 };
-    sound.pop();
+    if (LEARN && who === car) bonkCone();
+    if (!sound.clip('cone', { vol: 0.6, rate: 0.85 + Math.random() * 0.4 })) sound.pop();
   }
 }
 
@@ -318,7 +385,7 @@ function playerHit(hit, other) {
 }
 
 function stepCar(dt) {
-  const base = HOME ? { ...CARS[picked], top: 25, go: 15 } : CARS[picked], fast = onHighway(car.x, car.z);
+  const base = HOME ? { ...CARS[picked], top: 25, go: 15 } : LEARN ? { ...CARS[picked], top: 14 + lesson.lap * 4, go: 11 } : CARS[picked], fast = onHighway(car.x, car.z);
   const c = fast ? { ...base, top: base.top * FAST, go: base.go * 1.5 } : { ...base };
   if (fire) { c.top *= 0.6; c.go *= 0.6; }      // burning engines are weak
   if (fast && !wasFast) say('Highway! Go fast!', 1.6);
@@ -383,12 +450,13 @@ function stepCar(dt) {
   knockCones(car, Math.sin(car.h) * car.speed + car.kx, Math.cos(car.h) * car.speed + car.kz);
 
   if (HOME) stepTrip(dt);
+  if (LEARN) stepLesson(dt);
   if (mode !== 'drive') return;
   for (const s of world.stars) {
     if (s.got || Math.hypot(car.x - s.x, car.z - s.z) > 3 || Math.abs(car.y + 1.2 - s.y) > 2.6) continue;
     s.got = true; s.mesh.visible = false;
     const n = world.stars.filter((q) => q.got).length;
-    sound.ding(n); showCount();
+    sound.star(n); showCount();
     if (n === world.stars.length) win(); else say(`${world.stars.length - n} to go!`, 1.2);
   }
 
@@ -401,10 +469,17 @@ function stepCar(dt) {
 
 function win() {
   won = true; mode = 'win'; car.speed = 0;
-  if (HOME) { try { localStorage.simLifeHospital = Math.max(5, +(localStorage.simLifeHospital ?? 0)); } catch { /* private window */ } }
+  life.finish(STAGE, CHAPTER);
+  if (LEARN) {
+    const s = Math.round(lesson.time), n = lesson.cones;
+    document.querySelector('#license p').textContent = `3 laps in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}. ${n ? `You bonked ${n} cone${n > 1 ? 's' : ''}!` : 'You did not touch ONE cone!'}`;
+  }
   Object.assign(car, CALM, { y: groundHeight(car.x, car.z), vy: 0, air: false });
   for (const k in keys) keys[k] = false;
-  sound.fanfare();
+  const n = !HOME && life.after(STAGE, CHAPTER);
+  if (n) { $('more').textContent = n.label; $('more').onclick = () => { location.href = n.href; }; }
+  if (!sound.clip('trumpet', { vol: 0.5 })) sound.fanfare();
+  sound.clip('cheer', { vol: 0.6, wait: 0.6 });
   $('say').style.opacity = 0; sayFor = 0;
   flakes.forEach((b) => { b.x = car.x + (Math.random() - 0.5) * 30; b.y = 6 + Math.random() * 18; b.z = car.z + (Math.random() - 0.5) * 30; });
   confetti.visible = true;
@@ -436,7 +511,9 @@ function update(dt) {
   }
   // A snapped shaft lets the engine rev like crazy while the car goes nowhere.
   sound.engineSound(snapped && (keys.go || keys.back) ? 34 : car.speed, mode === 'drive');
-  hurtWait -= dt;
+  hurtWait -= dt; skid -= dt;
+  if (keys.back && car.speed > 15 && !car.air && skid <= 0 && mode === 'drive') { skid = 1.8; sound.screech(); }
+  sound.loop('fire', fire && mode === 'drive' ? 0.4 : 0);
   if (fire && rig) {
     for (fireTick += dt; fireTick > 0.022; fireTick -= 0.022) {
       const p = rig.localToWorld(new THREE.Vector3(0, 1.25, 1.35));
@@ -476,19 +553,21 @@ function update(dt) {
   }
 
   if (riders.length) moveFamily();
-  const next = HOME ? STOPS[trip.stop] : world.stars.filter((s) => !s.got).sort((a, b) => Math.hypot(a.x - car.x, a.z - car.z) - Math.hypot(b.x - car.x, b.z - car.z))[0];
+  const next = HOME ? STOPS[trip.stop] : LEARN ? gateAt(lesson.gate) : world.stars.filter((s) => !s.got).sort((a, b) => Math.hypot(a.x - car.x, a.z - car.z) - Math.hypot(b.x - car.x, b.z - car.z))[0];
   arrow.visible = mode === 'drive' && !!next;
   if (HOME) { beacon.visible = mode === 'drive' && !!next; if (beacon.visible) { beacon.position.set(next.x, 0, next.z); beacon.children[1].scale.setScalar(1 + Math.sin(time * 4) * 0.05); } }
   if (arrow.visible) { arrow.position.set(car.x, car.y + (HOME ? 5 : 4.3) + Math.sin(time * 4) * 0.15, car.z); arrow.lookAt(next.x, arrow.position.y, next.z); }
 
   if (mode === 'drive' || mode === 'win') {
     const back = 9.5 + Math.abs(car.speed) * 0.08;
-    want.set(car.x - Math.sin(car.h) * back, car.y + 5, car.z - Math.cos(car.h) * back);
+    if (!peek.drag && Math.abs(car.speed) > 3) { peek.yaw *= Math.exp(-2 * dt); peek.up *= Math.exp(-2 * dt); }
+    const way = car.h + peek.yaw;
+    want.set(car.x - Math.sin(way) * back, car.y + 5 + peek.up, car.z - Math.cos(way) * back);
     camera.position.lerp(want, 1 - Math.exp(-(5 + Math.abs(car.speed) * 0.12) * dt));
     shake *= Math.exp(-5 * dt);
     const wide = calm ? 60 : 60 + 16 * Math.min(1, Math.max(0, Math.abs(car.speed) - 18) / 24);
     if (Math.abs(wide - camera.fov) > 0.05) { camera.fov += (wide - camera.fov) * Math.min(1, 4 * dt); camera.updateProjectionMatrix(); }
-    camera.lookAt(car.x + Math.sin(car.h) * 4, car.y + 1.6 + (Math.random() - 0.5) * shake, car.z + Math.cos(car.h) * 4);
+    camera.lookAt(car.x + Math.sin(way) * 4, car.y + 1.6 + (Math.random() - 0.5) * shake, car.z + Math.cos(way) * 4);
   } else {
     const a = calm ? 0.7 : time * 0.35, far = camera.aspect < 1 ? 12 : 8;
     camera.position.set(car.x + Math.sin(a) * far, 3.2, car.z + Math.cos(a) * far);
@@ -511,6 +590,7 @@ renderer.setAnimationLoop((now) => {
   let dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
   last = now;
   while (dt > 0) { update(Math.min(dt, 1 / 60)); dt -= 1 / 60; }   // small steps, so a slow frame can't drive through a wall
+  radio();
   renderer.render(scene, camera);
 });
 
@@ -522,8 +602,8 @@ CARS.forEach((c, i) => {
   b.textContent = c.name; b.onclick = () => pick(i);
   $('pick').append(b);
 });
-const extras = await Promise.all(CARS.map((c) => model(`traffic/${c.id}`, c.size, Math.PI / 2)));
-traffic = makeTraffic(scene, extras.map((rig, i) => ({ rig, mass: CARS[i].mass })), world, events);
+const extras = LEARN ? [] : await Promise.all(CARS.map((c) => model(`traffic/${c.id}`, c.size, Math.PI / 2)));
+if (!LEARN) traffic = makeTraffic(scene, extras.map((rig, i) => ({ rig, mass: CARS[i].mass })), world, events);
 pick(HOME ? 2 : 0);
 if (HOME) {
   seatFamily(rigs[2]);
@@ -533,17 +613,23 @@ if (HOME) {
   document.querySelector('#license h2').textContent = 'Home sweet home!'; document.querySelector('#license p').textContent = 'Everybody made it. Mom and Dad need a nap. You need a snack.';
   $('more').textContent = 'Solid foods!'; $('more').onclick = () => { location.href = 'hospital.html?go=5'; };
 }
+if (LEARN) {
+  document.title = 'Sim Life: Learning to drive'; document.querySelector('#garage h1').textContent = 'Learning to Drive';
+  document.querySelector('#license h2').textContent = 'You can drive!';
+  $('more').textContent = 'Get your license!'; $('more').onclick = () => { location.href = 'driving.html'; };
+}
 toGarage();
-$('status').textContent = HOME ? "You're in the driver's seat. I guess you're driving!" : 'Pick your ride';
+$('status').textContent = HOME ? "You're in the driver's seat. I guess you're driving!" : LEARN ? 'Three laps round the orange cones. Pick your ride' : 'Pick your ride';
 $('choose').hidden = false;
 
 // Mr. Whiskers waits in the park. Honk near him and he jumps.
 model('mr-whiskers', 1.3, 0).then((m) => {
-  cat = m; cat.position.set(44, 0, 44); cat.rotation.y = -Math.PI * 0.75;
+  const [x, z] = LEARN ? [-13, 13] : [44, 44];
+  cat = m; cat.position.set(x, 0, z); cat.rotation.y = -Math.PI * 0.75;
   scene.add(cat);
-  world.circles.push({ x: 44, z: 44, r: 0.9 });
+  world.circles.push({ x, z, r: 0.9 });
 });
 
 // For testing from the console.
 sessionStorage.removeItem('simLifeTries');
-window.simLife = { trip, STOPS, scare, hurt, breakDown, get state() { return { wear, fire, snapped }; }, renderer, camera, dents, rigs, traffic, onHighway, car, keys, world, update, render: () => renderer.render(scene, camera), get mode() { return mode; } };
+window.simLife = { lesson, gateAt, trip, STOPS, scare, hurt, breakDown, get state() { return { wear, fire, snapped }; }, renderer, camera, dents, rigs, traffic, onHighway, car, keys, world, update, render: () => renderer.render(scene, camera), get mode() { return mode; } };

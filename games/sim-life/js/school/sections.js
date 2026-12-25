@@ -11,14 +11,14 @@ const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 
 const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.18 });
 
 // ---- questions: three pads, one is right, the others drop you ----
-function quiz(L, rows, color = '#7a5cc9') {
+export function quiz(L, rows, color = '#7a5cc9') {
   rows.forEach((q, i) => {
     const from = L.z - 3, z = L.z + 2.1 + 1.7;
     let right;
     q.options.forEach((o, k) => {
-      const x = [4.4, 0, -4.4][k];
+      const x = (q.options.length === 2 ? [2.6, -2.6] : [4.4, 0, -4.4])[k], long = o.text.length > 9;
       const s = L.box(x, 0, z, 3.4, 0.5, 3.4, `${o.bg ?? color}|gloss`);
-      s.tag = L.sign(o.text, x, 2.5, z + 0.6, { w: 2.6, h: 1.3, bg: '#ffffff', font: o.text.length > 5 ? 0.4 : 0.66 });
+      s.tag = L.sign(o.text, x, 2.5, z + 0.6, { w: long ? 4.1 : 2.6, h: long ? 0.9 : 1.3, bg: '#ffffff', font: long ? 0.5 : o.text.length > 5 ? 0.4 : 0.66 });
       if (k === q.right) {
         right = s;
         s.onLand = () => { if (s.won) return; s.won = true; s.mesh.material = mat('#4fc96a|gloss'); L.events.right(i); if (q.after) L.events.board(q.after); };
@@ -96,8 +96,8 @@ function facade(L) {
     L.deco(k * 6.6, 3.6, z - 1.55, 2.6, 1.7, 0.1, '#bfe6ff');
     L.tree(k * 13, z - 3, 1.5);
   }
-  L.deco(0, 5.4, z - 1.2, 8.5, 1.5, 5, '#f0ead9');
-  L.sign(SCHOOL.toUpperCase(), 0, 4.65, z - 3.75, { w: 8, h: 1, bg: null, fg: '#2b2b2b' });
+  const top = L.deco(0, 5.4, z - 1.2, 8.5, 1.5, 5, '#f0ead9');
+  top.attach(L.sign(SCHOOL.toUpperCase(), 0, 4.65, z - 3.75, { w: 8, h: 1, bg: null, fg: '#2b2b2b' }));      // so they turn to glass together
 }
 // Hop on the bus roof, then jump the branches.
 function bus(L, lv, home) {
